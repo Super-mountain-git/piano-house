@@ -18,7 +18,7 @@
 <style>
   /* ---------- 히어로 ---------- */
   .hero{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:48px;margin-top:84px;align-items:start}
-  .hero h1{font-size:48px;line-height:1.3;font-weight:800;letter-spacing:-.05em;margin:0 0 40px}
+  .hero h1{font-size:48px;line-height:1.3;font-weight:800;letter-spacing:-.05em;margin:0 0 8px}
   .hero h1 a{display:inline-flex;align-items:center;gap:10px}
   .hero h1 .chev{font-weight:500;font-size:36px}
   .finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr) auto;gap:4px}
@@ -30,7 +30,7 @@
   .finder .go{height:76px;border:0;border-radius:0 12px 12px 0;background:var(--ink);color:#fff;font-weight:800;font-size:19px;padding:0 34px;cursor:pointer;white-space:nowrap}
   .finder .go:hover{background:#000}
 
-  .rank{margin-top:46px}
+  .rank{margin-top:40px}
   .rank h4{font-size:17px;font-weight:800;margin:0 0 18px 14px}
   .rank ol{list-style:none;margin:0;padding:0 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(3,auto);gap:18px 40px}
   .rank li a{display:flex;align-items:center;gap:12px;font-size:17px}
@@ -171,8 +171,8 @@
 <nav class="nav"><div class="nav-in">
   <a class="brand" href="index.html" aria-label="홈으로"><img src="logo.svg" alt="">염지의 피아노 하우스</a>
   <div class="nav-links">
-    <a href="#contests" data-go="contest">콩쿨정보</a>
-    <a href="#jobs" data-go="job">구인정보</a>
+    <a href="list.html?type=contest">콩쿨정보</a>
+    <a href="list.html?type=job">구인정보</a>
     <a href="practice.html">연습일지</a>
   </div>
   <div class="nav-right">
@@ -190,16 +190,7 @@
   <!-- 히어로 -->
   <div class="hero">
     <div>
-      <h1><a href="#contests" data-go="contest">오늘의 콩쿨과<br>음악 일자리 <span class="chev">›</span></a></h1>
-      <div class="finder">
-        <label class="box">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <select id="fKind"><option value="contest">콩쿨 정보</option><option value="job">구인 정보</option></select>
-        </label>
-        <label class="box"><select id="fRegion"><option value="전체">지역 전체</option><option>서울</option><option>경기</option><option>인천</option><option>온라인</option><option value="기타">그 외 지역</option></select></label>
-        <label class="box"><input id="fQ" type="search" placeholder="검색어 (예: 반주, 성악)"></label>
-        <button class="go" id="fGo">0건 보기</button>
-      </div>
+      <h1><a href="list.html?type=contest">오늘의 콩쿨과<br>음악 일자리 <span class="chev">›</span></a></h1>
       <div class="rank">
         <h4>마감 임박 콩쿨</h4>
         <ol id="rank"></ol>
@@ -215,42 +206,23 @@
 
   <!-- 아이콘 메뉴 -->
   <div class="icons" id="icons">
-    <button class="ico" data-act="new"><div class="c txt">NEW</div><span>새로 올라온<br>소식</span></button>
-    <button class="ico" data-act="soon"><div class="c dark">D-7</div><span>마감 임박<br>콩쿨</span></button>
-    <button class="ico" data-act="online"><div class="c">💻</div><span>온라인<br>콩쿨</span></button>
-    <button class="ico" data-act="cat:피아노강사·음악학원"><div class="c">🎹</div><span>피아노 강사<br>학원 구인</span></button>
-    <button class="ico" data-act="cat:종교계"><div class="c">⛪</div><span>교회<br>반주자</span></button>
-    <button class="ico" data-act="cat:방과후·늘봄"><div class="c">🏫</div><span>방과후<br>늘봄 강사</span></button>
-    <button class="ico" data-act="cat:음악단체·기관"><div class="c">🎻</div><span>음악단체<br>기관</span></button>
+    <a class="ico" href="list.html?type=new"><div class="c txt">NEW</div><span>새로 올라온<br>소식</span></a>
+    <a class="ico" href="list.html?type=contest&amp;sort=deadline"><div class="c dark">D-7</div><span>마감 임박<br>콩쿨</span></a>
+    <a class="ico" href="list.html?type=contest&amp;online=1"><div class="c">💻</div><span>온라인<br>콩쿨</span></a>
+    <a class="ico" href="list.html?type=job&amp;cat=피아노강사·음악학원"><div class="c">🎹</div><span>피아노 강사<br>학원 구인</span></a>
+    <a class="ico" href="list.html?type=job&amp;cat=종교계"><div class="c">⛪</div><span>교회<br>반주자</span></a>
+    <a class="ico" href="list.html?type=job&amp;cat=방과후·늘봄"><div class="c">🏫</div><span>방과후<br>늘봄 강사</span></a>
+    <a class="ico" href="list.html?type=job&amp;cat=음악단체·기관"><div class="c">🎻</div><span>음악단체<br>기관</span></a>
     <a class="ico" href="practice.html"><div class="c">📒</div><span>연습일지</span></a>
   </div>
 
   <!-- 새로 올라온 콩쿨 -->
   <section class="section">
     <div class="section-head">
-      <h2 class="section-title"><a href="#contests" data-go="contest">새로 등록된 콩쿨 <span class="chev">›</span></a></h2>
+      <h2 class="section-title"><a href="list.html?type=contest">새로 등록된 콩쿨 <span class="chev">›</span></a></h2>
       <div class="arrows"><button id="railPrev" aria-label="이전">‹</button><button id="railNext" aria-label="다음">›</button></div>
     </div>
     <div class="rail" id="rail"></div>
-  </section>
-
-  <!-- 전체 목록 -->
-  <section class="section" id="list-sec">
-    <span id="contests"></span><span id="jobs"></span>
-    <div class="ltabs" role="tablist">
-      <button class="ltab" data-tab="contest">콩쿨 정보<small id="nC"></small></button>
-      <button class="ltab" data-tab="job">음악 구인<small id="nJ"></small></button>
-      <button class="ltab" data-tab="new">새 소식<small id="nN"></small></button>
-    </div>
-    <div class="filters">
-      <div class="chips" id="cats"></div>
-      <div class="chips" id="regions"></div>
-      <div class="opts" id="opts"></div>
-    </div>
-    <div class="list" id="list"></div>
-    <nav class="pager" id="pager" aria-label="페이지" hidden></nav>
-    <div class="meta-line" id="meta"></div>
-    <div class="warn" id="warn" hidden></div>
   </section>
 
   <!-- 연습일지 안내 -->
@@ -272,9 +244,9 @@
 </div></footer>
 
 <nav class="tabbar" aria-label="하단 메뉴">
-  <a href="index.html" class="on" data-top><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</a>
-  <a href="index.html#contests" data-go="contest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>콩쿨</a>
-  <a href="index.html#jobs" data-go="job"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>구인</a>
+  <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</a>
+  <a href="list.html?type=contest" data-type="contest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>콩쿨</a>
+  <a href="list.html?type=job" data-type="job"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>구인</a>
   <a href="practice.html" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6M9 10.5h4"/></svg>연습일지</a>
 </nav>
 <script>
@@ -340,47 +312,6 @@ function item(x){
     <div class="title">${esc(x.title)}</div>
     <div class="info">${x.area?`<span><b>지역</b>${esc(x.area)}</span>`:''}${x.date?`<span><b>등록</b>${esc(x.date)}</span>`:''}</div></a>`;
 }
-function chips(el, items, cur, pick){
-  el.innerHTML = items.map(v => `<button class="chip" aria-pressed="${v===cur}" data-v="${esc(v)}">${esc(v === '기타' ? '그 외 지역' : v)}</button>`).join('');
-  el.onclick = e => { const b = e.target.closest('.chip'); if (b) { pick(b.dataset.v); S.page = 1; renderList(); } };
-}
-function renderList(){
-  document.querySelectorAll('.ltab').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === S.tab));
-  const cats = $('#cats'); cats.hidden = S.tab !== 'job';
-  if (!cats.hidden) chips(cats, ['전체', ...JOB_CATS], S.cat, v => S.cat = v);
-  chips($('#regions'), ['전체', ...MAIN_REGIONS, '기타'], S.region, v => S.region = v);
-  $('#opts').innerHTML = S.tab === 'contest' ? `<label><input type="checkbox" id="oOpen" ${S.openOnly?'checked':''}> 마감된 대회 숨기기</label><label><input type="checkbox" id="oOnline" ${S.online?'checked':''}> 온라인 콩쿨만</label><label><input type="radio" name="sort" value="latest" ${S.sort==='latest'?'checked':''}> 최신 등록순</label><label><input type="radio" name="sort" value="deadline" ${S.sort==='deadline'?'checked':''}> 마감 임박순</label>` : '';
-  const all = filtered();
-  const pages = Math.max(1, Math.ceil(all.length / PAGE)); if (S.page > pages) S.page = pages;
-  $('#list').innerHTML = all.length ? all.slice((S.page-1)*PAGE, S.page*PAGE).map(item).join('')
-    : `<div class="empty">${S.tab === 'new' ? '최근 7일 동안 새로 올라온 글이 없어요.<br>새 글이 올라오면 여기에 모아 드려요.' : '조건에 맞는 글이 없어요.'}</div>`;
-  renderPager(pages);
-}
-/* 페이지 번호 ‹ 1 2 3 4 5 › */
-function renderPager(pages){
-  const el = $('#pager');
-  if (pages <= 1) { el.hidden = true; return; }
-  el.hidden = false;
-  const cur = S.page, span = 5;
-  let from = Math.max(1, cur - Math.floor(span/2)), to = Math.min(pages, from + span - 1); from = Math.max(1, to - span + 1);
-  let h = `<button data-p="${cur-1}" ${cur===1?'disabled':''} aria-label="이전 페이지"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>`;
-  if (from > 1) h += `<button data-p="1">1</button>${from > 2 ? '<span>…</span>' : ''}`;
-  for (let i = from; i <= to; i++) h += `<button data-p="${i}" ${i===cur?'aria-current="page"':''}>${i}</button>`;
-  if (to < pages) h += `${to < pages-1 ? '<span>…</span>' : ''}<button data-p="${pages}">${pages}</button>`;
-  h += `<button data-p="${cur+1}" ${cur===pages?'disabled':''} aria-label="다음 페이지"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>`;
-  el.innerHTML = h;
-}
-function updateFinder(){
-  const kind = $('#fKind').value; const save = { ...S };
-  S.q = $('#fQ').value; S.region = $('#fRegion').value; S.cat = '전체'; S.online = false;
-  const n = filtered(kind).length; Object.assign(S, save);
-  $('#fGo').textContent = `${n.toLocaleString()}건 보기`;
-}
-function go(tab, patch = {}){
-  S.tab = tab; S.page = 1; Object.assign(S, patch); renderList();
-  document.getElementById('list-sec').scrollIntoView({ behavior:'smooth', block:'start' });
-}
-
 function renderTop(){
   // 마감 임박 순위
   const soon = openContests().filter(x => dday(x.deadline)).sort((a,b) => dday(a.deadline).d - dday(b.deadline).d).slice(0, 9);
@@ -397,12 +328,6 @@ function renderTop(){
   const bits = [`새로 등록된 콩쿨 <b>${newC}건</b>`, `일주일 안에 마감 <b>${soonN}건</b>`, `새 음악 구인 <b>${newJ}건</b>`, `<b>2시간마다</b> 자동 업데이트`, `오늘의 연습은 <b>연습일지</b>에`, `접수 중인 콩쿨 <b>${openContests().length}건</b>`];
   const line = bits.map(b => `<span>${b}</span>`).join('');
   $('#ticker').innerHTML = line + line;
-  $('#nC').textContent = data.contests.length; $('#nJ').textContent = data.jobs.length;
-  const week = [...C(), ...J()].filter(x => seenAt(x) && Date.now() - seenAt(x) < 7*864e5).length; $('#nN').textContent = week || '';
-  $('#meta').textContent = data.updatedAt ? `${ago(data.updatedAt)} 업데이트 · 콩쿨 ${data.contests.length}건 · 구인 ${data.jobs.length}건` : '';
-  $('#warn').hidden = !(data.errors && data.errors.length);
-  if (data.errors && data.errors.length) $('#warn').textContent = '최근 수집 중 일부가 실패해서 직전 정보를 보여주고 있어요: ' + data.errors.join(' / ');
-  updateFinder();
 }
 function railArrows(){ const r = $('#rail'); $('#railPrev').disabled = r.scrollLeft < 5; $('#railNext').disabled = r.scrollLeft + r.clientWidth >= r.scrollWidth - 5; }
 $('#rail').addEventListener('scroll', railArrows, { passive:true });
@@ -412,7 +337,6 @@ $('#railNext').onclick = () => $('#rail').scrollBy({ left: $('#rail').clientWidt
 /* 로고 누르면 맨 위(메인)로 */
 document.querySelector('.nav .brand').addEventListener('click', e => {
   e.preventDefault(); history.replaceState(null, '', location.pathname); scrollTo({ top:0, behavior:'smooth' });
-  S.tab = 'contest'; S.q = ''; S.region = '전체'; S.cat = '전체'; S.page = 1; renderList();
 });
 
 /* 하단 탭 바 (휴대폰) */
@@ -421,26 +345,8 @@ document.querySelectorAll('.tabbar a').forEach(a => a.addEventListener('click', 
   if (a.hasAttribute('data-top')) { e.preventDefault(); scrollTo({ top:0, behavior:'smooth' }); }
 }));
 
-/* 이벤트 */
-document.querySelector('.ltabs').onclick = e => { const t = e.target.closest('.ltab'); if (t) { S.tab = t.dataset.tab; S.page = 1; renderList(); } };
-$('#opts').onchange = e => { if (e.target.id === 'oOpen') S.openOnly = e.target.checked; if (e.target.id === 'oOnline') S.online = e.target.checked; if (e.target.name === 'sort') S.sort = e.target.value; renderList(); };
-$('#pager').onclick = e => {
-  const b = e.target.closest('button[data-p]'); if (!b || b.disabled) return;
-  S.page = Number(b.dataset.p); renderList();
-  document.getElementById('list-sec').scrollIntoView({ behavior:'smooth', block:'start' });
-};
-['#fKind','#fRegion','#fQ'].forEach(s => $(s).addEventListener('input', updateFinder));
-$('#fGo').onclick = () => go($('#fKind').value, { q: $('#fQ').value, region: $('#fRegion').value, cat:'전체', online:false });
-$('#fQ').addEventListener('keydown', e => { if (e.key === 'Enter') $('#fGo').click(); });
-$('#navQ').addEventListener('keydown', e => { if (e.key === 'Enter') { const q = e.target.value; go(S.tab === 'new' ? 'contest' : S.tab, { q, region:'전체' }); $('#fQ').value = q; } });
-document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(a.dataset.go, { q:'', cat:'전체' }); }));
-$('#icons').onclick = e => {
-  const b = e.target.closest('button[data-act]'); if (!b) return; const a = b.dataset.act;
-  if (a === 'new') go('new', { q:'', region:'전체' });
-  else if (a === 'soon') go('contest', { q:'', region:'전체', sort:'deadline', openOnly:true, online:false });
-  else if (a === 'online') go('contest', { q:'', region:'전체', online:true, sort:'latest' });
-  else if (a.startsWith('cat:')) go('job', { q:'', region:'전체', cat: a.slice(4) });
-};
+/* 상단 검색 (PC): 목록 페이지로 이동 */
+$('#navQ').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.value.trim()) location.href = 'list.html?type=contest&q=' + encodeURIComponent(e.target.value.trim()); });
 
 /* 연습일지 요약 (이 기기에 저장된 기록 기준) */
 function journalStat(){
@@ -467,13 +373,13 @@ function journalStat(){
 }
 
 (async () => {
-  try { data = await (await fetch('data.json?t=' + Date.now(), { cache:'no-store' })).json(); }
-  catch { $('#meta').textContent = '콩쿨·구인 정보를 불러오지 못했어요'; }
-  const h = location.hash; if (h === '#jobs') S.tab = 'job';
-  renderTop(); renderList(); journalStat();
-  if (h === '#jobs' || h === '#contests') document.getElementById('list-sec').scrollIntoView();
+  // 예전 주소(#contests, #jobs)로 들어오면 목록 페이지로
+  if (location.hash === '#jobs') { location.replace('list.html?type=job'); return; }
+  if (location.hash === '#contests') { location.replace('list.html?type=contest'); return; }
+  try { data = await (await fetch('data.json?t=' + Date.now(), { cache:'no-store' })).json(); } catch {}
+  renderTop(); journalStat();
 })();
-setInterval(async () => { try { data = await (await fetch('data.json?t=' + Date.now(), { cache:'no-store' })).json(); renderTop(); renderList(); } catch {} }, 10 * 60e3);
+setInterval(async () => { try { data = await (await fetch('data.json?t=' + Date.now(), { cache:'no-store' })).json(); renderTop(); } catch {} }, 10 * 60e3);
 </script>
 </body>
 </html>

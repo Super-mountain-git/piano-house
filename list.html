@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>콩쿨·구인 · 염지의 피아노 하우스</title>
+<link rel="icon" href="logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#fcfaf6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="피아노 하우스">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ---------- 히어로 ---------- */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:48px;margin-top:84px;align-items:start}
+  .hero h1{font-size:48px;line-height:1.3;font-weight:800;letter-spacing:-.05em;margin:0 0 40px}
+  .hero h1 a{display:inline-flex;align-items:center;gap:10px}
+  .hero h1 .chev{font-weight:500;font-size:36px}
+  .finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr) auto;gap:4px}
+  .finder .box{background:var(--surface);height:76px;display:flex;align-items:center;padding:0 22px;gap:12px;font-size:18px;font-weight:700}
+  .finder .box:first-child{border-radius:12px 0 0 12px}
+  .finder select,.finder input{appearance:none;border:0;background:none;outline:none;font:inherit;font-size:18px;font-weight:700;width:100%;color:var(--ink);cursor:pointer}
+  .finder input{font-weight:600}
+  .finder input::placeholder{color:#b9b0a5}
+  .finder .go{height:76px;border:0;border-radius:0 12px 12px 0;background:var(--ink);color:#fff;font-weight:800;font-size:19px;padding:0 34px;cursor:pointer;white-space:nowrap}
+  .finder .go:hover{background:#000}
+
+  .rank{margin-top:46px}
+  .rank h4{font-size:17px;font-weight:800;margin:0 0 18px 14px}
+  .rank ol{list-style:none;margin:0;padding:0 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(3,auto);gap:18px 40px}
+  .rank li a{display:flex;align-items:center;gap:12px;font-size:17px}
+  .rank li .no{font-weight:800;width:14px}
+  .rank li .t{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+  .rank li .dd{font-size:13px;font-weight:800;color:var(--point);white-space:nowrap}
+  .rank li .dd.soon{color:var(--new)}
+  .rank li a:hover .t{text-decoration:underline}
+
+  .jcard{position:relative;border-radius:var(--radius);overflow:hidden;background:linear-gradient(160deg,#f7f2ea 0%,#ece3d6 100%);height:100%;min-height:500px;padding:42px 40px;display:flex;flex-direction:column}
+  .jcard h3{font-size:30px;line-height:1.4;font-weight:800;letter-spacing:-.04em;margin:0}
+  .jcard .more{margin-top:16px;font-size:17px;font-weight:600;color:var(--ink-2)}
+  .jcard .stat{margin-top:26px;display:inline-flex;align-self:flex-start;background:#fff;border-radius:12px;padding:12px 16px;font-weight:700;font-size:15px;box-shadow:0 4px 14px rgba(60,40,20,.06)}
+  .jcard .stat b{color:var(--point)}
+  .jcard img{position:absolute;right:-30px;bottom:-24px;width:330px;opacity:.95}
+
+  /* ---------- 아이콘 메뉴 ---------- */
+  .icons{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:64px}
+  .ico{display:flex;flex-direction:column;align-items:center;gap:14px;cursor:pointer;border:0;background:none;padding:0;text-align:center}
+  .ico .c{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;background:radial-gradient(circle at 35% 30%,#fff 0%,#f1e9dd 70%,#e6dbcb 100%);box-shadow:inset 0 -4px 10px rgba(120,90,60,.12),0 6px 14px rgba(120,90,60,.10);transition:transform .15s}
+  .ico .c.dark{background:radial-gradient(circle at 35% 30%,#4a4440 0%,#1d1a18 75%);color:#fff;font-size:15px;font-weight:800;line-height:1.1}
+  .ico .c.txt{font-size:23px;font-weight:900;color:var(--point);font-style:italic;letter-spacing:-.04em}
+  .ico:hover .c{transform:translateY(-3px)}
+  .ico span{font-size:16px;font-weight:600;line-height:1.4}
+
+  /* ---------- 캐러셀 ---------- */
+  .rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 60px)/4);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+  .rail::-webkit-scrollbar{display:none}
+  .ccard{scroll-snap-align:start;border-radius:var(--radius);overflow:hidden;background:var(--surface);display:flex;flex-direction:column;transition:transform .15s}
+  .ccard:hover{transform:translateY(-3px)}
+  .ccard .top{height:200px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+  .ccard .top .dd{align-self:flex-start;background:#fff;border-radius:10px;padding:6px 10px;font-weight:800;font-size:14px;color:var(--point)}
+  .ccard .top .dd.soon{background:var(--new);color:#fff}
+  .ccard .top .big{font-size:34px;font-weight:800;letter-spacing:-.05em;line-height:1.1;color:var(--ink)}
+  .ccard .top .big small{display:block;font-size:14px;font-weight:700;color:var(--ink-2);letter-spacing:-.02em;margin-bottom:6px}
+  .ccard .top .note{position:absolute;right:-10px;top:30px;font-size:120px;opacity:.12;line-height:1}
+  .ccard .bot{padding:22px 24px 26px;min-height:128px}
+  .ccard .bot b{font-size:18px;line-height:1.45;font-weight:800;letter-spacing:-.03em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ccard .bot div{margin-top:8px;font-size:14px;color:var(--sub)}
+
+  /* ---------- 목록 ---------- */
+  .ltabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-bottom:20px}
+  .ltab{border:0;background:none;font-size:24px;font-weight:800;letter-spacing:-.04em;color:#c2b9ae;padding:0 0 14px;cursor:pointer;position:relative}
+  .ltab small{font-size:15px;margin-left:4px}
+  .ltab[aria-selected=true]{color:var(--ink)}
+  .ltab[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--ink);border-radius:3px}
+  .filters{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .opts{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--sub)}
+  .opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+  .opts input{accent-color:var(--ink);width:16px;height:16px}
+  .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .item{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:border-color .15s,box-shadow .15s}
+  .item:hover{border-color:#d7cdbf;box-shadow:0 6px 18px rgba(60,40,20,.06)}
+  .item.fresh{border-color:#f0c2bc}
+  .item .row1{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+  .item .dday{margin-left:auto;font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px;background:var(--point-soft);color:var(--point);white-space:nowrap}
+  .item .dday.soon{background:var(--new);color:#fff}
+  .item .title{font-size:17px;font-weight:700;letter-spacing:-.03em;line-height:1.45}
+  .item .info{display:flex;gap:4px 14px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--sub)}
+  .item .info b{color:var(--ink-2);font-weight:700;margin-right:4px}
+  .empty{grid-column:1/-1;text-align:center;color:var(--sub);padding:60px 0;line-height:1.8}
+  #list-sec{scroll-margin-top:96px}
+  .pager{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:28px;flex-wrap:wrap}
+  .pager button{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:16px;font-weight:700;color:var(--ink-2);cursor:pointer}
+  .pager button:hover:not(:disabled){border-color:#cdbfb3}
+  .pager button[aria-current=page]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .pager button:disabled{opacity:.35;cursor:default}
+  .pager span{color:var(--sub);padding:0 2px}
+  .morebtn{display:block;margin:22px auto 0;border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px 26px;font-weight:700;cursor:pointer}
+
+  /* ---------- 하단 연습일지 ---------- */
+  .care .word{font-size:34px;font-weight:800;letter-spacing:-.04em;margin:0}
+  .care .word i{font-weight:500;font-style:normal;color:var(--point)}
+  .care p{font-size:19px;line-height:1.75;color:var(--ink-2);margin:12px 0 26px}
+  .care .boxes{display:flex;gap:12px;flex-wrap:wrap}
+  .care .box{background:var(--surface);border-radius:12px;padding:24px 28px;min-width:300px}
+  .care .box b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em}
+  .care .box span{display:block;margin-top:8px;color:var(--ink-2);font-size:15px}
+  .care .box:hover{background:var(--surface-2)}
+
+  .meta-line{font-size:13px;color:var(--sub);margin-top:8px}
+  .warn{margin-top:14px;background:#fff4e8;border:1px solid #f1d3b5;color:#9a4d10;border-radius:12px;padding:10px 14px;font-size:13px}
+
+  @media (max-width:1100px){
+    .hero{grid-template-columns:minmax(0,1fr)}
+    .jcard{min-height:260px}.jcard img{width:220px}
+    .icons{grid-template-columns:repeat(4,1fr);row-gap:26px}
+    .rail{grid-auto-columns:calc((100% - 20px)/2)}
+  }
+  @media (max-width:700px){
+    .hero{margin-top:40px;gap:30px}
+    .hero h1{font-size:32px;margin-bottom:24px}.hero h1 .chev{font-size:26px}
+    .finder{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .finder .box{height:60px;font-size:16px;padding:0 16px}.finder select,.finder input{font-size:16px}
+    .finder .box:first-child{border-radius:12px 0 0 0}.finder .box:nth-child(2){border-radius:0 12px 0 0}
+    .finder .box:nth-child(3){grid-column:1/-1}
+    .finder .go{grid-column:1/-1;height:58px;border-radius:0 0 12px 12px}
+    .rank ol{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-template-rows:none;gap:14px}
+    .rank li:nth-child(n+6){display:none}
+    .jcard{padding:28px 24px}.jcard h3{font-size:24px}.jcard img{width:170px;right:-20px;bottom:-16px}
+    .icons{margin-top:44px}
+    .ico .c{width:64px;height:64px;font-size:28px}.ico .c.dark{font-size:12px}.ico .c.txt{font-size:18px}
+    .ico span{font-size:13px}
+    .rail{grid-auto-columns:78%}
+    .list{grid-template-columns:minmax(0,1fr)}
+    .ltab{font-size:20px}
+    .care .word{font-size:26px}.care p{font-size:16px}.care .box{min-width:0;flex:1 1 100%}
+    /* 📱 아이폰 16 */
+    .hero{margin-top:28px;gap:26px}
+    .hero h1{font-size:30px;margin-bottom:20px}
+    .finder .box{height:56px}.finder .go{height:56px;font-size:17px}
+    .rank{margin-top:30px}.rank h4{margin-left:2px}.rank ol{padding:0 2px}.rank li a{font-size:15px}
+    .jcard{min-height:210px;padding:26px 22px}.jcard .stat{font-size:13px;margin-top:18px}
+    .icons{gap:8px;row-gap:22px;margin-top:40px}
+    .rail{grid-auto-columns:80%;gap:12px;scroll-padding-left:0}
+    .ccard .top{height:160px;padding:18px}.ccard .top .big{font-size:28px}.ccard .bot{padding:18px 18px 20px;min-height:112px}.ccard .bot b{font-size:16px}
+    .ltabs{gap:18px;overflow:visible;justify-content:space-between}
+    .ltab{white-space:nowrap}
+    .chips{flex-wrap:wrap;gap:6px}
+    .opts{gap:10px 14px}
+    .item{padding:16px}.item .title{font-size:16px}
+    #list-sec{scroll-margin-top:calc(64px + env(safe-area-inset-top))}
+    /* 목록 탭 글씨 고정 (옆으로 밀리지 않게) */
+    .ltab{font-size:19px;line-height:1.4;padding:4px 0 12px;touch-action:manipulation}
+    .ltab small{font-size:13px}
+    /* 연습일지 카드: 피아노 그림이 글씨를 가리지 않게 */
+    .jcard{padding:26px 22px 22px;min-height:0}
+    .jcard img{width:92px;right:18px;top:22px;bottom:auto;opacity:1}
+    .jcard h3{font-size:24px;padding-right:100px}
+    .jcard .more{font-size:15px;margin-top:12px}
+    .jcard .stat{align-self:stretch;margin-top:18px;font-size:13px;line-height:1.5}
+  }
+  .page-h{margin-top:56px;margin-bottom:26px}
+  .page-h h1{font-size:44px;font-weight:800;letter-spacing:-.05em;margin:0}
+  .page-h .sub{color:var(--sub);font-size:15px;font-weight:600;margin-top:10px}
+  .lsearch{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:12px;padding:0 16px;height:50px;margin-bottom:14px;color:var(--sub)}
+  .lsearch input{border:0;background:none;outline:none;font:inherit;font-size:16px;width:100%;color:var(--ink)}
+  @media (max-width:700px){ .page-h{margin-top:26px;margin-bottom:18px} .page-h h1{font-size:30px} .page-h .sub{font-size:13px;margin-top:6px} }
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="index.html" aria-label="홈으로"><img src="logo.svg" alt="">염지의 피아노 하우스</a>
+  <div class="nav-links">
+    <a href="list.html?type=contest" data-type="contest">콩쿨정보</a>
+    <a href="list.html?type=job" data-type="job">구인정보</a>
+    <a href="practice.html">연습일지</a>
+  </div>
+  <div class="nav-right"><a class="btn-journal" href="practice.html">📒 연습일지</a></div>
+</div></nav>
+
+<main class="wrap">
+  <div class="page-h"><h1 id="pTitle">콩쿨 정보</h1><div class="sub" id="meta"></div></div>
+  <section id="list-sec">
+    <div class="ltabs" role="tablist">
+      <button class="ltab" data-tab="contest">콩쿨 정보<small id="nC"></small></button>
+      <button class="ltab" data-tab="job">음악 구인<small id="nJ"></small></button>
+      <button class="ltab" data-tab="new">새 소식<small id="nN"></small></button>
+    </div>
+    <label class="lsearch">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="lq" type="search" placeholder="검색 (예: 반주, 성악, 송파)" enterkeyhint="search">
+    </label>
+    <div class="filters">
+      <div class="chips" id="cats"></div>
+      <div class="chips" id="regions"></div>
+      <div class="opts" id="opts"></div>
+    </div>
+    <div class="list" id="list"></div>
+    <nav class="pager" id="pager" aria-label="페이지" hidden></nav>
+    <div class="warn" id="warn" hidden></div>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="brand"><img src="logo.svg" alt="">염지의 피아노 하우스</div>
+  콩쿨 정보 출처: <a href="https://www.kongkool.com/contest" target="_blank" rel="noopener">콩쿠르정보(kongkool.com)</a> ·
+  구인 정보 출처: <a href="https://www.lessoninfo.co.kr/music-jobs" target="_blank" rel="noopener">레슨인포(lessoninfo.co.kr)</a><br>
+  2시간마다 자동으로 새 글을 확인해요. 자세한 내용과 지원은 각 글의 원문에서 확인하세요.
+</div></footer>
+
+<nav class="tabbar" aria-label="하단 메뉴">
+  <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</a>
+  <a href="list.html?type=contest" data-type="contest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>콩쿨</a>
+  <a href="list.html?type=job" data-type="job"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>구인</a>
+  <a href="practice.html" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6M9 10.5h4"/></svg>연습일지</a>
+</nav>
+<script>
+
+const NEW_HOURS = 48, PAGE = 10;   // 한 페이지에 10개
+const JOB_CATS = ['피아노강사·음악학원','종교계','방과후·늘봄','음악단체·기관','업체용'];
+const MAIN_REGIONS = ['서울','경기','인천','온라인'];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
+const lastVisit = Number(store.get('mb:lastVisit') || 0); store.set('mb:lastVisit', Date.now());
+
+const S = { tab:'contest', q:'', cat:'전체', region:'전체', openOnly:true, sort:'latest', page:1, online:false };
+let data = { contests:[], jobs:[] };
+
+const seenAt = x => x.firstSeen ? Date.parse(x.firstSeen) : 0;
+const isFresh = x => seenAt(x) && Date.now() - seenAt(x) < NEW_HOURS*3600e3;
+const isUnread = x => seenAt(x) && lastVisit && seenAt(x) > lastVisit;
+function dday(s){
+  const m = /(\d{4})\.(\d{1,2})\.(\d{1,2})/.exec(s || ''); if (!m) return null;
+  const t = new Date(); t.setHours(0,0,0,0); const d = Math.round((new Date(+m[1], +m[2]-1, +m[3]) - t) / 864e5);
+  return { d, text: d < 0 ? '접수마감' : d === 0 ? 'D-DAY' : `D-${d}`, soon: d >= 0 && d <= 7 };
+}
+const regionOf = x => (x.kind === 'contest' ? x.place : x.area) || '';
+const matchRegion = x => S.region === '전체' ? true : S.region === '기타' ? !MAIN_REGIONS.some(k => regionOf(x).includes(k)) : regionOf(x).includes(S.region);
+function jobDate(x){ const m = /(\d{1,2})\.(\d{1,2})/.exec(x.date||''); if (!m) return 0; const n = new Date(); let y = n.getFullYear(); if (+m[1] > n.getMonth()+2) y--; return new Date(y, +m[1]-1, +m[2]).getTime(); }
+function ago(iso){ const m = Math.round((Date.now() - Date.parse(iso)) / 6e4); if (m < 1) return '방금'; if (m < 60) return `${m}분 전`; const h = Math.round(m/60); return h < 24 ? `${h}시간 전` : `${Math.round(h/24)}일 전`; }
+
+const C = () => data.contests.map(x => ({ ...x, kind:'contest' }));
+const J = () => data.jobs.map(x => ({ ...x, kind:'job' }));
+const openContests = () => C().filter(x => { const d = dday(x.deadline); return !d || d.d >= 0; });
+
+function pool(tab = S.tab){
+  if (tab === 'contest') return C();
+  if (tab === 'job') return J();
+  return [...C(), ...J()].filter(x => seenAt(x) && Date.now() - seenAt(x) < 7*864e5);
+}
+function filtered(tab = S.tab){
+  const q = S.q.trim().toLowerCase();
+  const arr = pool(tab).filter(x => {
+    if (q && !`${x.title} ${regionOf(x)} ${x.category||''} ${x.target||''}`.toLowerCase().includes(q)) return false;
+    if (!matchRegion(x)) return false;
+    if (tab === 'job' && S.cat !== '전체' && x.category !== S.cat) return false;
+    if (x.kind === 'contest' && S.online && !regionOf(x).includes('온라인')) return false;
+    if (x.kind === 'contest' && S.openOnly && tab !== 'new') { const d = dday(x.deadline); if (d && d.d < 0) return false; }
+    return true;
+  });
+  if (tab === 'contest' && S.sort === 'deadline') arr.sort((a,b) => (dday(a.deadline)?.d ?? 9e9) - (dday(b.deadline)?.d ?? 9e9));
+  else arr.sort((a,b) => (seenAt(b) - seenAt(a)) || (a.kind !== b.kind ? (a.kind === 'contest' ? -1 : 1) : a.kind === 'job' ? (jobDate(b) - jobDate(a)) || (+b.id - +a.id) : (+b.id - +a.id)));
+  return arr;
+}
+
+function item(x){
+  const nb = isUnread(x) || isFresh(x) ? '<span class="badge-new">NEW</span>' : '';
+  if (x.kind === 'contest') {
+    const d = dday(x.deadline);
+    return `<a class="item${isFresh(x)?' fresh':''}" href="${esc(x.url)}" target="_blank" rel="noopener">
+      <div class="row1"><span class="tag point">콩쿨</span>${nb}${d ? `<span class="dday${d.soon?' soon':''}">${d.text}</span>` : ''}</div>
+      <div class="title">${esc(x.title)}</div>
+      <div class="info">${x.period?`<span><b>대회</b>${esc(x.period)}</span>`:''}${x.place?`<span><b>장소</b>${esc(x.place)}</span>`:''}${x.target?`<span><b>대상</b>${esc(x.target)}</span>`:''}${x.deadline?`<span><b>접수마감</b>${esc(x.deadline)}</span>`:''}</div></a>`;
+  }
+  return `<a class="item${isFresh(x)?' fresh':''}" href="${esc(x.url)}" target="_blank" rel="noopener">
+    <div class="row1"><span class="tag">${esc(x.category)}</span>${nb}</div>
+    <div class="title">${esc(x.title)}</div>
+    <div class="info">${x.area?`<span><b>지역</b>${esc(x.area)}</span>`:''}${x.date?`<span><b>등록</b>${esc(x.date)}</span>`:''}</div></a>`;
+}
+function chips(el, items, cur, pick){
+  el.innerHTML = items.map(v => `<button class="chip" aria-pressed="${v===cur}" data-v="${esc(v)}">${esc(v === '기타' ? '그 외 지역' : v)}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('.chip'); if (b) { pick(b.dataset.v); S.page = 1; renderList(); } };
+}
+function renderList(){
+  document.querySelectorAll('.ltab').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === S.tab));
+  const cats = $('#cats'); cats.hidden = S.tab !== 'job';
+  if (!cats.hidden) chips(cats, ['전체', ...JOB_CATS], S.cat, v => S.cat = v);
+  chips($('#regions'), ['전체', ...MAIN_REGIONS, '기타'], S.region, v => S.region = v);
+  $('#opts').innerHTML = S.tab === 'contest' ? `<label><input type="checkbox" id="oOpen" ${S.openOnly?'checked':''}> 마감된 대회 숨기기</label><label><input type="checkbox" id="oOnline" ${S.online?'checked':''}> 온라인 콩쿨만</label><label><input type="radio" name="sort" value="latest" ${S.sort==='latest'?'checked':''}> 최신 등록순</label><label><input type="radio" name="sort" value="deadline" ${S.sort==='deadline'?'checked':''}> 마감 임박순</label>` : '';
+  const all = filtered();
+  const pages = Math.max(1, Math.ceil(all.length / PAGE)); if (S.page > pages) S.page = pages;
+  $('#list').innerHTML = all.length ? all.slice((S.page-1)*PAGE, S.page*PAGE).map(item).join('')
+    : `<div class="empty">${S.tab === 'new' ? '최근 7일 동안 새로 올라온 글이 없어요.<br>새 글이 올라오면 여기에 모아 드려요.' : '조건에 맞는 글이 없어요.'}</div>`;
+  renderPager(pages);
+}
+/* 페이지 번호 ‹ 1 2 3 4 5 › */
+function renderPager(pages){
+  const el = $('#pager');
+  if (pages <= 1) { el.hidden = true; return; }
+  el.hidden = false;
+  const cur = S.page, span = 5;
+  let from = Math.max(1, cur - Math.floor(span/2)), to = Math.min(pages, from + span - 1); from = Math.max(1, to - span + 1);
+  let h = `<button data-p="${cur-1}" ${cur===1?'disabled':''} aria-label="이전 페이지"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>`;
+  if (from > 1) h += `<button data-p="1">1</button>${from > 2 ? '<span>…</span>' : ''}`;
+  for (let i = from; i <= to; i++) h += `<button data-p="${i}" ${i===cur?'aria-current="page"':''}>${i}</button>`;
+  if (to < pages) h += `${to < pages-1 ? '<span>…</span>' : ''}<button data-p="${pages}">${pages}</button>`;
+  h += `<button data-p="${cur+1}" ${cur===pages?'disabled':''} aria-label="다음 페이지"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>`;
+  el.innerHTML = h;
+}
+
+const TITLES = { contest:'콩쿨 정보', job:'음악 구인', new:'새 소식' };
+function syncChrome(){
+  $('#pTitle').textContent = TITLES[S.tab];
+  document.title = TITLES[S.tab] + ' · 염지의 피아노 하우스';
+  document.querySelectorAll('[data-type]').forEach(a => { const on = a.dataset.type === S.tab; a.classList.toggle('on', on); });
+  const u = new URLSearchParams(); u.set('type', S.tab);
+  if (S.q) u.set('q', S.q); if (S.cat !== '전체') u.set('cat', S.cat); if (S.region !== '전체') u.set('region', S.region);
+  if (S.sort === 'deadline') u.set('sort', 'deadline'); if (S.online) u.set('online', '1'); if (S.page > 1) u.set('page', S.page);
+  history.replaceState(null, '', 'list.html?' + u.toString());
+}
+const _render = renderList;
+renderList = function(){ _render(); syncChrome(); };
+
+function switchTab(t){ S.tab = t; S.page = 1; S.cat = '전체'; renderList(); scrollTo({ top:0 }); }
+document.querySelector('.ltabs').onclick = e => { const t = e.target.closest('.ltab'); if (t) switchTab(t.dataset.tab); };
+document.querySelectorAll('a[data-type]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); switchTab(a.dataset.type); }));
+$('#opts').onchange = e => { if (e.target.id === 'oOpen') S.openOnly = e.target.checked; if (e.target.id === 'oOnline') S.online = e.target.checked; if (e.target.name === 'sort') S.sort = e.target.value; S.page = 1; renderList(); };
+$('#pager').onclick = e => { const b = e.target.closest('button[data-p]'); if (!b || b.disabled) return; S.page = Number(b.dataset.p); renderList(); scrollTo({ top:0, behavior:'smooth' }); };
+let qT; $('#lq').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { S.q = e.target.value; S.page = 1; renderList(); }, 200); });
+$('#lq').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+
+(async () => {
+  const P = new URLSearchParams(location.search);
+  S.tab = ['contest','job','new'].includes(P.get('type')) ? P.get('type') : 'contest';
+  S.q = P.get('q') || ''; S.cat = P.get('cat') || '전체'; S.region = P.get('region') || '전체';
+  S.sort = P.get('sort') === 'deadline' ? 'deadline' : 'latest'; S.online = P.get('online') === '1'; S.page = Number(P.get('page')) || 1;
+  $('#lq').value = S.q;
+  try { data = await (await fetch('data.json?t=' + Date.now(), { cache:'no-store' })).json(); } catch { $('#meta').textContent = '정보를 불러오지 못했어요'; }
+  $('#nC').textContent = data.contests.length; $('#nJ').textContent = data.jobs.length;
+  const week = [...C(), ...J()].filter(x => seenAt(x) && Date.now() - seenAt(x) < 7*864e5).length; $('#nN').textContent = week || '';
+  if (data.updatedAt) $('#meta').textContent = `${ago(data.updatedAt)} 업데이트 · 2시간마다 자동으로 새 글을 확인해요`;
+  $('#warn').hidden = !(data.errors && data.errors.length);
+  if (data.errors && data.errors.length) $('#warn').textContent = '최근 수집 중 일부가 실패해서 직전 정보를 보여주고 있어요: ' + data.errors.join(' / ');
+  renderList();
+})();
+</script>
+</body>
+</html>

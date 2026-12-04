@@ -101,6 +101,41 @@
   .cal-today{border:0;background:none;color:var(--point);font:inherit;font-weight:800;cursor:pointer;padding:0;text-decoration:underline}
   .wk span.sun{color:#d4574b}
 
+  /* ---------- 스위치 ---------- */
+  .sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:600;cursor:pointer}
+  .sw input{position:absolute;opacity:0;pointer-events:none}
+  .sw i{width:50px;height:30px;border-radius:999px;background:#d9d2c8;position:relative;transition:.2s;flex:none}
+  .sw i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.2s}
+  .sw input:checked+i{background:#34c759}
+  .sw input:checked+i::after{transform:translateX(20px)}
+  .sw input:disabled+i{opacity:.5}
+
+  /* ---------- 달력 속 아이폰 일정 ---------- */
+  .dcell{display:flex;flex-direction:column;align-items:stretch;gap:4px;border:0;background:none;padding:0;min-width:0;cursor:pointer;font:inherit}
+  .dcell:disabled{cursor:default}
+  .evs{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .evs i{font-style:normal;font-size:11px;font-weight:600;line-height:1.4;padding:1px 4px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    background:color-mix(in srgb, var(--c, #3b82c4) 20%, white);color:color-mix(in srgb, var(--c, #3b82c4) 75%, black)}
+  .evs .more{background:none;color:var(--sub);padding:0 4px}
+  .daylist .ev{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+  .daylist .ev .bar{width:4px;align-self:stretch;border-radius:2px;background:var(--c,#3b82c4)}
+  .daylist .ev b{font-size:15px}
+  .daylist h4{margin:10px 2px 2px;font-size:13px;color:var(--sub)}
+
+  /* ---------- 캡처 → 기록 ---------- */
+  .ocr-btn{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px;padding:14px;border-radius:14px;border:1.5px dashed #d6c8b6;background:var(--point-soft);color:#7a4f2c;font-weight:800;font-size:15px;cursor:pointer}
+  .ocr-busy{display:flex;align-items:center;gap:12px;justify-content:center;padding:50px 0;color:var(--sub);font-weight:700}
+  .spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--ink);animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .ocr-rows{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .orow{display:grid;grid-template-columns:28px minmax(0,1fr) 92px;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .orow.off{opacity:.55}
+  .orow input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink)}
+  .orow input[type=text],.orow input[type=number]{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--bg)}
+  .orow .mn{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--sub)}
+  .orow .note{grid-column:2/-1;font-size:12px;color:var(--sub);margin-top:-2px}
+  .orow .note b{color:#c27a12}
+
   /* ---------- 피드 (게시글) ---------- */
   .posts{max-width:500px;margin:18px auto 0;display:flex;flex-direction:column;gap:22px}
   .post{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
@@ -235,8 +270,8 @@
 <nav class="nav"><div class="nav-in">
   <a class="brand" href="index.html" aria-label="홈으로"><img src="logo.svg" alt="">염지의 피아노 하우스</a>
   <div class="nav-links">
-    <a href="index.html#contests">콩쿨정보</a>
-    <a href="index.html#jobs">구인정보</a>
+    <a href="list.html?type=contest">콩쿨정보</a>
+    <a href="list.html?type=job">구인정보</a>
     <a href="practice.html" class="on">연습일지</a>
   </div>
   <div class="nav-right">
@@ -286,6 +321,7 @@
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="wTitle">
     <div class="sheet-h"><h2 id="wTitle">연습 기록하기</h2><button class="x" data-close>✕</button></div>
     <form class="sheet-b" id="wForm" autocomplete="off">
+      <label class="ocr-btn" id="ocrBtn">📷 타이머 앱 캡처로 한 번에 기록하기<input type="file" id="ocrFile" accept="image/*" hidden></label>
       <div class="f"><label class="l" for="wDate">날짜</label><input type="date" id="wDate" required></div>
       <div class="f"><label class="l" for="wPiece">연습한 곡</label>
         <input type="text" id="wPiece" list="pieceList" placeholder="예: 쇼팽 에튀드, 하농 1~10번, 스케일" required maxlength="200">
@@ -346,15 +382,60 @@
   </div>
 </div>
 
+<!-- 캡처 사진 → 기록 -->
+<div class="modal" id="mOcr" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-h"><h2>캡처에서 찾은 연습</h2><button class="x" data-close>✕</button></div>
+    <div class="sheet-b">
+      <div id="ocrBusy" class="ocr-busy"><span class="spin"></span>사진에서 글자를 읽는 중이에요…</div>
+      <div id="ocrBody" hidden>
+        <div class="f" style="margin-top:4px"><label class="l" for="ocrDate">연습한 날짜</label><input type="date" id="ocrDate"></div>
+        <div class="hint" style="margin-top:14px">기록할 항목만 체크하세요. 이름과 시간은 고칠 수 있어요.</div>
+        <div id="ocrRows" class="ocr-rows"></div>
+        <button type="button" class="btn ghost" id="ocrAddRow" style="margin-top:10px">＋ 항목 직접 추가</button>
+        <button type="button" class="btn dark full" id="ocrSave">기록하기</button>
+        <details class="hint" style="margin-top:14px"><summary style="cursor:pointer">읽어 온 글자 원문 보기</summary><pre id="ocrRaw" style="white-space:pre-wrap;font:inherit;margin:8px 0 0"></pre></details>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- 연결 설정 -->
 <div class="modal" id="mSet" hidden>
   <div class="sheet" role="dialog" aria-modal="true">
-    <div class="sheet-h"><h2>구글 시트 연결</h2><button class="x" data-close>✕</button></div>
+    <div class="sheet-h"><h2>설정</h2><button class="x" data-close>✕</button></div>
     <div class="sheet-b">
       <div class="f"><label class="l" for="cUrl">Apps Script 웹 앱 주소</label><input type="url" id="cUrl" placeholder="https://script.google.com/macros/s/…/exec"></div>
       <div class="f"><label class="l" for="cPin">PIN (6자리)</label><input type="password" id="cPin" inputmode="numeric" placeholder="setup 실행 때 나온 숫자"></div>
       <button class="btn dark full" id="cTest">연결 확인하고 저장</button>
       <div class="hint" id="cResult"></div>
+      <div id="calSettings" hidden>
+      <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+      <div class="f"><label class="l">📅 아이폰 캘린더에 표시하기</label>
+        <label class="sw"><span>연습 기록</span><input type="checkbox" id="pfPractice"><i></i></label>
+        <label class="sw"><span>콩쿨 접수 마감일</span><input type="checkbox" id="pfContest"><i></i></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <a class="btn dark" id="cSubscribe" href="#">아이폰 캘린더에 추가하기</a>
+          <button class="btn ghost" id="cCopyFeed">구독 주소 복사</button>
+        </div>
+        <div class="hint">「아이폰 캘린더에 추가하기」는 <b>처음 한 번만</b> 누르면 돼요. 위 스위치를 껐다 켜면 아이폰 캘린더에도 반영돼요 (아이폰이 새로 받아오는 데 보통 1시간 안쪽).</div>
+      </div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+      <div class="f"><label class="l">📲 아이폰 일정을 연습일지 달력에 보이기</label>
+        <label class="sw"><span>달력에 아이폰 일정 표시</span><input type="checkbox" id="pfShowEvents"><i></i></label>
+        <textarea id="cIcal" rows="3" style="min-height:0;margin-top:10px;font-size:14px" placeholder="아이폰 공개 캘린더 주소 (webcal://p…-caldav.icloud.com/published/…)&#10;여러 개면 한 줄에 하나씩"></textarea>
+        <button class="btn ghost" id="cIcalSave" style="margin-top:8px">일정 주소 저장</button>
+        <details class="hint" style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">공개 캘린더 주소 받는 법</summary>
+          <ol style="padding-left:18px;margin:8px 0 0">
+            <li>아이폰 <b>캘린더 앱</b> → 아래 <b>「캘린더」</b></li>
+            <li>보여줄 캘린더 오른쪽 <b>ⓘ</b></li>
+            <li><b>「공개 캘린더」</b> 켜기 → <b>「링크 공유…」 → 복사</b></li>
+            <li>여기에 붙여넣고 「일정 주소 저장」</li>
+          </ol>
+          공개 캘린더는 주소를 아는 사람이면 볼 수 있어요. 주소는 구글 쪽 설정에만 저장되고 사이트 파일에는 들어가지 않아요.
+        </details>
+      </div>
+      </div>
       <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
       <div class="f"><label class="l">기록 보관</label>
         <div class="hint" id="cPending"></div>
@@ -371,8 +452,8 @@
 <div class="toast" id="toast"></div>
 <nav class="tabbar" aria-label="하단 메뉴">
   <a href="index.html" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</a>
-  <a href="index.html#contests" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>콩쿨</a>
-  <a href="index.html#jobs" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>구인</a>
+  <a href="list.html?type=contest" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>콩쿨</a>
+  <a href="list.html?type=job" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>구인</a>
   <a href="practice.html" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6M9 10.5h4"/></svg>연습일지</a>
 </nav>
 
@@ -428,7 +509,7 @@ const DB = {
 };
 
 /* ---------- 상태 ---------- */
-const S = { server: [], outbox: [], entries: [], view: ['feed','story','calendar'].includes(ls.get('ph:view')) ? ls.get('ph:view') : 'feed', feedCount: 10, calY: new Date().getFullYear(), calM: new Date().getMonth(), flushing: false, lastSync: null, error: null, sheetUrl: ls.get('ph:sheetUrl') || '' };
+const S = { server: [], outbox: [], entries: [], prefs: (() => { try { return JSON.parse(ls.get('ph:prefs') || 'null'); } catch { return null; } })(), events: {}, evLoading: {}, view: ['feed','story','calendar'].includes(ls.get('ph:view')) ? ls.get('ph:view') : 'feed', feedCount: 10, calY: new Date().getFullYear(), calM: new Date().getMonth(), flushing: false, lastSync: null, error: null, sheetUrl: ls.get('ph:sheetUrl') || '' };
 const cfg = () => ({ url: (ls.get('ph:url') || (window.PH_CONFIG && PH_CONFIG.APPS_SCRIPT_URL) || '').trim(), pin: (ls.get('ph:pin') || '').trim() });
 
 function merge(){
@@ -459,7 +540,10 @@ async function flush(){
   if (!url || !pin) { renderSync(); return; }
   S.flushing = true; renderSync();
   try {
+    // 보내는 동안 새로 저장된 기록도 이어서 보내도록, 보낼함이 빌 때까지 반복
+    for (let round = 0; round < 50; round++) {
     const items = (await DB.allOutbox()).sort((a,b) => Number(a.version) - Number(b.version));
+    if (!items.length) break;
     for (const it of items) {
       const { key, pending, ...entry } = it;
       const res = await api('save', { entry });
@@ -470,6 +554,7 @@ async function flush(){
       await DB.delOutbox(key);
       S.outbox = S.outbox.filter(x => x.key !== key);
       merge(); render();
+    }
     }
     S.error = null;
     await pull();
@@ -572,9 +657,30 @@ function renderCalendar(){
       if (withPhoto) style = `background-color:${warm(mins)};background-image:url('${esc(photoSrc(withPhoto, 300))}')`;
       else { cls.push('nophoto'); style = `background:${warm(mins)};color:${mins >= 60 ? '#fff' : 'var(--ink)'}`; }
     }
-    html += `<button class="${cls.join(' ')}" data-date="${key}" style="${style}" ${future ? 'disabled' : ''} aria-label="${key}${list.length ? ' 기록 ' + list.length + '개' : ''}"><span class="n">${day}</span>${list.length > 1 ? `<span class="cnt">${list.length}</span>` : ''}</button>`;
+    const evs = dayEvents(key);
+    const chips = evs.slice(0, 2).map(e => `<i style="${e.color ? `--c:${esc(e.color)}` : ''}">${esc(e.title)}</i>`).join('') + (evs.length > 2 ? `<i class="more">+${evs.length - 2}</i>` : '');
+    html += `<button class="dcell" data-date="${key}" ${future && !evs.length ? 'disabled' : ''} aria-label="${key}${list.length ? ' 기록 ' + list.length + '개' : ''}${evs.length ? ' 일정 ' + evs.length + '개' : ''}"><span class="${cls.join(' ')}" style="${style}"><span class="n">${day}</span>${list.length > 1 ? `<span class="cnt">${list.length}</span>` : ''}</span>${evs.length ? `<span class="evs">${chips}</span>` : ''}</button>`;
   }
   el.innerHTML = html + '</div></div>';
+  loadEvents(y, m);
+}
+
+/* ---------- 아이폰 일정 (iCloud 공개 캘린더) ---------- */
+const showEvents = () => ls.get('ph:showEvents') !== 'off' && !!(S.prefs && S.prefs.icalUrls && S.prefs.icalUrls.length);
+function dayEvents(date){ if (!showEvents()) return []; return (S.events[date.slice(0,7)] || []).filter(e => e.date === date); }
+async function loadEvents(y, m, force){
+  const ym = `${y}-${pad(m+1)}`;
+  if (!showEvents() || S.evLoading[ym] || (S.events[ym] && !force)) return;
+  const { url, pin } = cfg(); if (!url || !pin) return;
+  S.evLoading[ym] = true;
+  try {
+    if (!S.events[ym]) { const cached = await DB.getKV('ev:' + ym).catch(() => null); if (cached) { S.events[ym] = cached; if (S.view === 'calendar') renderCalendar(); } }
+    const last = new Date(y, m+1, 0).getDate();
+    const j = await api('events', { from: `${ym}-01`, to: `${ym}-${pad(last)}` });
+    S.events[ym] = j.events || []; DB.setKV('ev:' + ym, S.events[ym]).catch(() => {});
+    if (S.view === 'calendar' && S.calY === y && S.calM === m) renderCalendar();
+  } catch (e) { /* 일정은 못 불러와도 달력은 그대로 */ }
+  finally { S.evLoading[ym] = false; }
 }
 function moveMonth(d){
   const now = new Date(); let y = S.calY, m = S.calM + d;
@@ -676,10 +782,13 @@ $('#vDel').onclick = async () => {
 let dayDate = null;
 function openDay(date){
   const list = S.entries.filter(x => x.date === date);
-  if (!list.length) { openWrite(null, date); return; }
-  if (list.length === 1) { openView(list[0].id); return; }
+  const evs = dayEvents(date); const future = date > todayStr();
+  if (!list.length && !evs.length) { if (!future) openWrite(null, date); return; }
+  if (list.length === 1 && !evs.length) { openView(list[0].id); return; }
   dayDate = date; $('#dTitle').textContent = fmtDateLong(date);
-  $('#dList').innerHTML = list.map(x => `<button data-id="${esc(x.id)}"><div class="th" style="${photoSrc(x) ? `background-image:url('${esc(photoSrc(x,200))}')` : `background:${warm(x.minutes)}`}"></div><div><b>${esc(x.piece)}</b><span>${fmtMin(x.minutes)}${x.memo ? ' · ' + esc(x.memo.slice(0,40)) : ''}</span></div></button>`).join('');
+  $('#dAdd').hidden = future;
+  $('#dList').innerHTML = (evs.length ? '<h4>📲 아이폰 일정</h4>' + evs.map(e => `<div class="ev" style="${e.color ? `--c:${esc(e.color)}` : ''}"><span class="bar"></span><div><b>${esc(e.title)}</b><br><span>${e.time ? esc(e.time) : '하루 종일'}${e.cal ? ' · ' + esc(e.cal) : ''}</span></div></div>`).join('') : '')
+    + (list.length ? (evs.length ? '<h4>🎹 연습 기록</h4>' : '') : '') + list.map(x => `<button data-id="${esc(x.id)}"><div class="th" style="${photoSrc(x) ? `background-image:url('${esc(photoSrc(x,200))}')` : `background:${warm(x.minutes)}`}"></div><div><b>${esc(x.piece)}</b><span>${fmtMin(x.minutes)}${x.memo ? ' · ' + esc(x.memo.slice(0,40)) : ''}</span></div></button>`).join('');
   openModal('#mDay');
 }
 $('#dList').onclick = e => { const b = e.target.closest('[data-id]'); if (b) openView(b.dataset.id); };
@@ -714,11 +823,11 @@ $('#wFile').onchange = async e => {
   try { wPhoto = await compress(f); wKeepPhoto = false; setPhotoPreview(wPhoto); }
   catch { toast('사진을 읽지 못했어요. 다른 사진으로 해 주세요', true); }
 };
-function compress(file){
+function compress(file, max = 1600, q = .82){
   return new Promise((res, rej) => {
     const img = new Image(); const url = URL.createObjectURL(file);
-    img.onload = () => { const max = 1600; let { width:w, height:h } = img; if (Math.max(w,h) > max) { const k = max / Math.max(w,h); w = Math.round(w*k); h = Math.round(h*k); }
-      const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .82)); };
+    img.onload = () => { let { width:w, height:h } = img; if (Math.max(w,h) > max) { const k = max / Math.max(w,h); w = Math.round(w*k); h = Math.round(h*k); }
+      const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', q)); };
     img.onerror = () => { URL.revokeObjectURL(url); rej(); }; img.src = url;
   });
 }
@@ -738,8 +847,134 @@ $('#wForm').onsubmit = async e => {
   } finally { btn.disabled = false; }
 };
 
+/* ---------- 타이머 앱 캡처 → 기록 ---------- */
+// 글자 인식 결과에서 '과목 이름 + 시:분:초'를 찾아내요 (예: 바흐 1:47:23)
+function parseTimerText(text, today = new Date()){
+  const T = /(\d{1,2})\s*[:：;]\s*(\d{2})\s*[:：;]\s*(\d{2})/;
+  const STOP = /^(타이머|교재|통계|플래너|일|주|월|그룹|오늘|D-\S*|\?|\+\d+|더보기|설정|과목|과목 추가|공부|휴식)$/;
+  const dm = /(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?\s*\(\s*[월화수목금토일]\s*\)/.exec(text);
+  let date = ymd(today);
+  if (dm) { let y = today.getFullYear(); const d = new Date(y, +dm[1]-1, +dm[2]); if (d > today) y--; date = `${y}-${pad(+dm[1])}-${pad(+dm[2])}`; }
+  const lines = String(text).split(/\r?\n/).map(l => l.replace(/[▶►▷⏵⋮︙…•·]/g, ' ').replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const pairs = [], names = [], times = [];
+  const toSec = m => (+m[1])*3600 + (+m[2])*60 + (+m[3]);
+  const hms = m => `${+m[1]}:${m[2]}:${m[3]}`;
+  for (const l of lines) {
+    if (dm && l.includes(dm[0].replace(/\s+/g,' ').trim())) continue;
+    const tm = T.exec(l);
+    if (tm) {
+      const name = l.replace(T, '').replace(/^[\s:.\-]+|[\s:.\-]+$/g, '').trim();
+      if (name && /[가-힣A-Za-z]/.test(name) && !STOP.test(name) && !/^\d{1,2}\s*\.\s*\d/.test(name)) pairs.push({ name, sec: toSec(tm), hms: hms(tm) });
+      else times.push({ sec: toSec(tm), hms: hms(tm) });
+    } else if (/[가-힣A-Za-z]/.test(l) && !STOP.test(l) && l.length <= 40 && !/[년월]\s*\d|\d+\s*\.\s*\d+\s*\(/.test(l)) {
+      names.push(l);
+    }
+  }
+  // 맨 위 '오늘 총 시간'은 빼기: 나머지 합과 같으면 총합으로 판단
+  const all = [...pairs.map(x => x.sec), ...times.map(x => x.sec)];
+  const total = all.reduce((a,b) => a + b, 0);
+  let totalIdx = times.findIndex(t => Math.abs(t.sec * 2 - total) <= 3);
+  if (totalIdx < 0 && times.length === names.length + 1) totalIdx = 0;
+  if (totalIdx >= 0) times.splice(totalIdx, 1);
+  const rows = [...pairs];
+  names.forEach((n, i) => { if (times[i]) rows.push({ name: n, ...times[i] }); });
+  return { date, rows: rows.map(r => ({ ...r, minutes: r.sec > 0 ? Math.max(1, Math.round(r.sec / 60)) : 0 })) };
+}
+const normName = s => String(s || '').replace(/\s+/g, '').toLowerCase();
+let ocrRows = [];
+function renderOcrRows(){
+  const date = $('#ocrDate').value;
+  $('#ocrRows').innerHTML = ocrRows.length ? ocrRows.map((r, i) => {
+    const ex = S.entries.find(x => x.date === date && normName(x.piece) === normName(r.name));
+    r.base = ex || null;
+    const note = ex ? (Math.abs((Number(ex.minutes)||0) - (Number(r.minutes)||0)) <= 1 ? '<b>이미 기록돼 있어요</b>' : `<b>이미 ${fmtMin(ex.minutes) || '0분'} 기록됨</b> → 체크하면 ${fmtMin(r.minutes) || '0분'}으로 고쳐요`) : (r.hms ? `캡처 시간 ${esc(r.hms)}` : '');
+    return `<div class="orow${r.on ? '' : ' off'}" data-i="${i}"><input type="checkbox" ${r.on ? 'checked' : ''} aria-label="기록하기"><input type="text" value="${esc(r.name)}" data-k="name" maxlength="200"><span class="mn"><input type="number" min="0" max="1440" value="${r.minutes}" data-k="minutes" inputmode="numeric">분</span>${note ? `<div class="note">${note}</div>` : ''}</div>`;
+  }).join('') : '<div class="hint">과목과 시간을 찾지 못했어요. 「＋ 항목 직접 추가」로 넣거나, 시간이 잘 보이게 다시 캡처해 주세요.</div>';
+  const n = ocrRows.filter(r => r.on && r.name.trim()).length;
+  $('#ocrSave').textContent = n ? `체크한 ${n}개 기록하기` : '체크한 항목이 없어요';
+  $('#ocrSave').disabled = !n;
+}
+function setDefaultChecks(){
+  const date = $('#ocrDate').value;
+  ocrRows.forEach(r => { const ex = S.entries.find(x => x.date === date && normName(x.piece) === normName(r.name)); r.on = r.minutes > 0 && !(ex && Math.abs((Number(ex.minutes)||0) - r.minutes) <= 1); });
+}
+$('#ocrFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const { url, pin } = cfg();
+  if (!url || !pin) { toast('캡처 인식은 구글 시트 연결 후에 쓸 수 있어요 (⚙️ 연결 설정)', true); return; }
+  closeModal('#mWrite');
+  $('#ocrBusy').hidden = false; $('#ocrBody').hidden = true; openModal('#mOcr');
+  try {
+    const img = await compress(f, 2000, .9);
+    const j = await api('ocr', { image: img });
+    const r = parseTimerText(j.text || '');
+    $('#ocrRaw').textContent = j.text || '';
+    $('#ocrDate').value = r.date; $('#ocrDate').max = todayStr();
+    ocrRows = r.rows; setDefaultChecks(); renderOcrRows();
+    $('#ocrBusy').hidden = true; $('#ocrBody').hidden = false;
+  } catch (err) {
+    closeModal('#mOcr');
+    toast('사진을 읽지 못했어요: ' + err.message, true);
+  }
+};
+$('#ocrDate').onchange = () => { setDefaultChecks(); renderOcrRows(); };
+$('#ocrRows').addEventListener('input', e => {
+  const row = e.target.closest('.orow'); if (!row) return; const r = ocrRows[+row.dataset.i];
+  if (e.target.type === 'checkbox') { r.on = e.target.checked; row.classList.toggle('off', !r.on); }
+  else if (e.target.dataset.k === 'name') r.name = e.target.value;
+  else if (e.target.dataset.k === 'minutes') r.minutes = Math.max(0, Math.min(1440, Number(e.target.value) || 0));
+  const n = ocrRows.filter(x => x.on && x.name.trim()).length;
+  $('#ocrSave').textContent = n ? `체크한 ${n}개 기록하기` : '체크한 항목이 없어요'; $('#ocrSave').disabled = !n;
+});
+$('#ocrRows').addEventListener('change', e => { if (e.target.dataset.k === 'name') renderOcrRows(); });
+$('#ocrAddRow').onclick = () => { ocrRows.push({ name: '', minutes: 0, hms: '', on: true }); renderOcrRows(); const ins = $$('#ocrRows .orow input[type=text]'); ins[ins.length-1]?.focus(); };
+$('#ocrSave').onclick = async () => {
+  const date = $('#ocrDate').value; if (!date) { toast('날짜를 골라 주세요', true); return; }
+  const pick = ocrRows.filter(r => r.on && r.name.trim());
+  $('#ocrSave').disabled = true;
+  try {
+    for (const r of pick) {
+      const ex = S.entries.find(x => x.date === date && normName(x.piece) === normName(r.name));
+      if (ex) await saveEntry({ ...ex, minutes: r.minutes, memo: /^타이머 기록 [\d:]+$/.test(ex.memo || '') && r.hms ? `타이머 기록 ${r.hms}` : ex.memo, keepPhoto: true }, ex);
+      else await saveEntry({ date, piece: r.name.trim(), minutes: r.minutes, rating: 0, memo: r.hms ? `타이머 기록 ${r.hms}` : '' });
+    }
+    closeModal('#mOcr'); toast(`${pick.length}개를 기록했어요`);
+  } catch (err) { toast('기록하지 못했어요: ' + err.message, true); }
+  finally { $('#ocrSave').disabled = false; }
+};
+
 /* ---------- 설정 ---------- */
-function openSettings(){ const { url, pin } = cfg(); $('#cUrl').value = url; $('#cPin').value = pin; $('#cResult').textContent = ''; const a = $('#cSheet'); a.hidden = !S.sheetUrl; a.href = S.sheetUrl || '#'; renderSync(); openModal('#mSet'); }
+const siteBase = () => location.href.split(/[?#]/)[0].replace(/[^/]*$/, '');
+function setPrefsLocal(p){ S.prefs = p; ls.set('ph:prefs', JSON.stringify(p)); }
+function feedUrl(){ const { url } = cfg(); return S.prefs && url ? `${url}?feed=ics&k=${S.prefs.feedKey}` : ''; }
+function fillCalSettings(){
+  const { url, pin } = cfg(); const box = $('#calSettings'); box.hidden = !(url && pin && S.prefs);
+  if (box.hidden) return;
+  $('#pfPractice').checked = S.prefs.practiceFeed; $('#pfContest').checked = S.prefs.contestFeed;
+  $('#pfShowEvents').checked = ls.get('ph:showEvents') !== 'off';
+  $('#cIcal').value = (S.prefs.icalUrls || []).join('\n');
+  $('#cSubscribe').href = feedUrl().replace(/^https?:/, 'webcal:');
+}
+async function savePrefs(patch, msg){
+  try { const j = await api('setPrefs', { prefs: patch }); setPrefsLocal(j.prefs); fillCalSettings(); toast(msg); }
+  catch (e) { toast('설정을 저장하지 못했어요: ' + e.message, true); fillCalSettings(); }
+}
+$('#pfPractice').onchange = e => savePrefs({ practiceFeed: e.target.checked }, e.target.checked ? '아이폰 캘린더에 연습 기록을 보여줄게요' : '아이폰 캘린더에서 연습 기록을 숨길게요');
+$('#pfContest').onchange = e => savePrefs({ contestFeed: e.target.checked }, e.target.checked ? '아이폰 캘린더에 콩쿨 마감일을 보여줄게요' : '아이폰 캘린더에서 콩쿨 마감일을 숨길게요');
+$('#pfShowEvents').onchange = e => { ls.set('ph:showEvents', e.target.checked ? 'on' : 'off'); S.events = {}; if (S.view === 'calendar') renderCalendar(); toast(e.target.checked ? '달력에 아이폰 일정을 보여줄게요' : '달력에서 아이폰 일정을 숨겼어요'); };
+$('#cIcalSave').onclick = async () => {
+  const urls = $('#cIcal').value.split(/\s+/).map(x => x.trim()).filter(Boolean);
+  const bad = urls.filter(u => !/^(webcal|https):\/\/\S+$/i.test(u));
+  if (bad.length) { toast('webcal:// 또는 https:// 로 시작하는 주소를 넣어 주세요', true); return; }
+  await savePrefs({ icalUrls: urls }, urls.length ? '아이폰 일정 주소를 저장했어요' : '아이폰 일정 주소를 지웠어요');
+  S.events = {}; if (S.view === 'calendar') renderCalendar();
+};
+$('#cCopyFeed').onclick = async () => {
+  const u = feedUrl(); if (!u) return;
+  try { await navigator.clipboard.writeText(u); toast('구독 주소를 복사했어요'); } catch { prompt('이 주소를 복사하세요', u); }
+};
+function openSettings(){ const { url, pin } = cfg(); $('#cUrl').value = url; $('#cPin').value = pin; $('#cResult').textContent = ''; const a = $('#cSheet'); a.hidden = !S.sheetUrl; a.href = S.sheetUrl || '#'; renderSync(); fillCalSettings(); openModal('#mSet');
+  if (url && pin) api('prefs').then(j => { setPrefsLocal(j.prefs); fillCalSettings(); }).catch(() => {}); }
 $('#openSettings').onclick = openSettings; $('#setupBtn').onclick = openSettings; $('#sync').onclick = openSettings;
 $('#cTest').onclick = async () => {
   const url = $('#cUrl').value.trim(), pin = $('#cPin').value.trim();
@@ -747,7 +982,8 @@ $('#cTest').onclick = async () => {
   const old = cfg(); ls.set('ph:url', url); ls.set('ph:pin', pin);
   $('#cResult').textContent = '확인 중…';
   try {
-    const j = await api('ping'); S.sheetUrl = j.sheetUrl || ''; ls.set('ph:sheetUrl', S.sheetUrl);
+    const j = await api('ping', { site: siteBase() }); S.sheetUrl = j.sheetUrl || ''; ls.set('ph:sheetUrl', S.sheetUrl); ls.set('ph:site', siteBase());
+    if (j.prefs) setPrefsLocal(j.prefs); fillCalSettings();
     $('#cResult').innerHTML = `✅ 연결됐어요! 시트에 지금까지 ${j.rows}줄이 저장돼 있어요.`;
     $('#cSheet').hidden = !S.sheetUrl; $('#cSheet').href = S.sheetUrl;
     flush();
@@ -771,7 +1007,7 @@ $('#fab').onclick = () => openWrite(null);
 $('#v-calendar').onclick = e => {
   const nav = e.target.closest('[data-nav]'); if (nav) { if (!nav.disabled) moveMonth(Number(nav.dataset.nav)); return; }
   if (e.target.closest('[data-today]')) { S.calY = new Date().getFullYear(); S.calM = new Date().getMonth(); renderCalendar(); return; }
-  const b = e.target.closest('.day[data-date]'); if (b && !b.disabled) openDay(b.dataset.date);
+  const b = e.target.closest('.dcell[data-date]'); if (b && !b.disabled) openDay(b.dataset.date);
 };
 // 달력 좌우로 밀어서 넘기기 (휴대폰)
 let swX = null, swY = null;
@@ -805,6 +1041,11 @@ window.addEventListener('beforeunload', e => { if (S.outbox.length && cfg().url)
     toast('이 브라우저에서 기기 저장소를 쓸 수 없어요 (사파리 개인정보 보호 모드라면 꺼 주세요)', true);
   }
   merge(); render(); flush();
+  const { url, pin } = cfg();
+  if (url && pin) {
+    const req = ls.get('ph:site') !== siteBase() ? api('ping', { site: siteBase() }).then(j => { ls.set('ph:site', siteBase()); return j; }) : api('prefs');
+    req.then(j => { if (j.prefs) { setPrefsLocal(j.prefs); if (S.view === 'calendar') renderCalendar(); } }).catch(() => {});
+  }
 })();
 </script>
 </body>

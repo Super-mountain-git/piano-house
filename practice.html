@@ -20,11 +20,12 @@
   .j-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:56px}
   .j-title{font-size:44px;line-height:1.25;font-weight:800;letter-spacing:-.05em;margin:0}
   .j-title small{display:block;font-size:17px;font-weight:600;color:var(--sub);letter-spacing:-.02em;margin-top:8px}
-  .sync{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:10px 14px;border-radius:12px;background:var(--surface);color:var(--ink-2);cursor:pointer;border:0}
-  .sync .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
-  .sync.pending .dot{background:#e19a2b;animation:blink 1s infinite}
-  .sync.off .dot{background:#bbb}
-  .sync.err .dot{background:var(--new)}
+  .sync{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;padding:0 13px;height:36px;border-radius:999px;background:var(--surface);color:var(--ink-2);cursor:pointer;border:0;white-space:nowrap}
+  .sync .dot{width:8px;height:8px;border-radius:50%;background:#34c759;box-shadow:0 0 0 3px rgba(52,199,89,.18),0 0 8px rgba(52,199,89,.7)}
+  .sync.pending .dot{background:#f0a020;box-shadow:0 0 0 3px rgba(240,160,32,.18),0 0 8px rgba(240,160,32,.7)}
+  .sync.off .dot{background:#bbb;box-shadow:none}
+  .sync.err .dot{background:var(--new);box-shadow:0 0 0 3px rgba(224,74,63,.18),0 0 8px rgba(224,74,63,.6)}
+  .sync.pending .dot{animation:blink 1s infinite}
   @keyframes blink{50%{opacity:.3}}
   .icon-btn{width:44px;height:44px;border-radius:12px;border:0;background:var(--surface);cursor:pointer;font-size:19px;display:inline-flex;align-items:center;justify-content:center}
 
@@ -100,6 +101,60 @@
   .cal-sum{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-bottom:26px}
   .cal-today{border:0;background:none;color:var(--point);font:inherit;font-weight:800;cursor:pointer;padding:0;text-decoration:underline}
   .wk span.sun{color:#d4574b}
+
+  /* ---------- 연습 리포트 버튼 ---------- */
+  .stat-btn{border:0;text-align:left;cursor:pointer;font:inherit;color:inherit;background:var(--ink)!important;color:#fff}
+  .stat-btn .k{color:#cfc6bb}
+  .stat-btn .v{font-size:22px!important;display:flex;align-items:center;gap:6px}
+  .stat-btn .arr{font-size:26px;font-weight:500;line-height:1}
+  .stat-btn:hover{background:#000!important}
+
+  /* ---------- 리포트 ---------- */
+  .sheet.wide{max-width:760px}
+  .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--surface);border-radius:12px;padding:4px;gap:4px}
+  .seg button{border:0;background:none;border-radius:9px;padding:10px 0;font:inherit;font-weight:800;font-size:15px;color:var(--sub);cursor:pointer}
+  .seg button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(60,40,20,.12)}
+  .seg.small button{padding:7px 12px;font-size:13px}
+  .rnav{display:flex;align-items:center;justify-content:space-between;margin:16px 0 14px}
+  .rnav>div{text-align:center}
+  .rnav b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em}
+  .rnav span{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+  .rnav .cal-nav{width:44px;height:44px;border-radius:12px}
+  .rtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+  .rtile{background:var(--surface);border-radius:14px;padding:14px}
+  .rtile .k{font-size:12px;color:var(--sub);font-weight:700}
+  .rtile .v{font-size:21px;font-weight:800;letter-spacing:-.03em;margin-top:4px}
+  .rtile .d{font-size:12px;font-weight:700;margin-top:4px;color:var(--sub)}
+  .rtile .d.up{color:var(--ok)} .rtile .d.down{color:#b3261e}
+  .chart-card{position:relative;background:#1C1B1F;border-radius:18px;padding:18px 16px 10px;color:#f3efe9}
+  .chart-card h4{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em}
+  .chart-card .cs{font-size:13px;color:#a39d96;margin-top:3px}
+  .legend{display:flex;gap:16px;margin:12px 0 4px;font-size:13px;color:#d8d2ca}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .legend i{display:inline-block;width:20px;height:0;border-top:3px solid #D9823B;border-radius:2px}
+  .legend i.prev{border-top:3px dashed #8E8A85}
+  .chart-card svg{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .chart-card svg text{fill:#8f8a84;font-size:12px;font-family:inherit}
+  .ctip{position:absolute;pointer-events:none;background:#f4f1ec;color:#191715;border-radius:12px;padding:10px 13px;font-size:13px;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.35);white-space:nowrap;z-index:2}
+  .ctip b{display:block;font-size:14px;margin-bottom:2px}
+  .ctip .sw2{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .ctip .muted{color:#7a746d}
+  .cempty{color:#a39d96;text-align:center;padding:40px 0;font-size:14px}
+  .rsec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 10px}
+  .rsec-h h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.03em}
+  .plist{display:flex;flex-direction:column;gap:6px}
+  .prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+  .prow:hover{border-color:#d7cdbf}
+  .prow b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prow .t{font-weight:800;font-size:15px;text-align:right}
+  .prow .bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--surface);overflow:hidden}
+  .prow .bar i{display:block;height:100%;border-radius:4px;background:#D9823B}
+  .prow .meta{grid-column:1/-1;font-size:12px;color:var(--sub)}
+  @media (max-width:700px){
+    .rtiles{gap:6px}.rtile{padding:12px 10px}.rtile .v{font-size:17px}
+    .chart-card{padding:16px 10px 8px;border-radius:16px}
+    .stat-btn .v{font-size:18px!important}
+  }
 
   /* ---------- 스위치 ---------- */
   .sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:600;cursor:pointer}
@@ -244,7 +299,10 @@
   @media (max-width:700px){
     .j-head{margin-top:24px;gap:14px}
     .j-title{font-size:30px}.j-title small{font-size:15px;margin-top:6px}
-    .sync{width:100%;justify-content:center;padding:12px}
+    .sync{height:34px;padding:0 11px;font-size:12px}
+    .nav .brand{min-width:0;font-size:17px;gap:7px;white-space:nowrap}
+    .nav .brand img{width:28px;height:28px}
+    .nav-right{gap:8px}
     .stats{gap:8px;margin-top:16px}.stat{padding:14px 16px;border-radius:14px}.stat .k{font-size:13px}.stat .v{font-size:22px;margin-top:4px}
     .banner{font-size:14px;padding:14px 16px}.banner button{width:100%;padding:13px}
     .vtabs{top:calc(56px + env(safe-area-inset-top));margin-top:22px}
@@ -289,21 +347,21 @@
     <a href="practice.html" class="on">연습일지</a>
   </div>
   <div class="nav-right">
-    <button class="icon-btn" id="openSettings" title="연결 설정" aria-label="연결 설정">⚙️</button>
+    <button class="sync off" id="sync" title="동기화 상태"><span class="dot"></span><span id="syncText">확인 중</span></button>
+    <button class="icon-btn" id="openSettings" title="설정" aria-label="설정">⚙️</button>
   </div>
 </div></nav>
 
 <main class="wrap">
   <div class="j-head">
     <h1 class="j-title">연습일지<small>한 마디씩 쌓이는 나의 연습 기록</small></h1>
-    <button class="sync off" id="sync" title="동기화 상태"><span class="dot"></span><span id="syncText">확인 중…</span></button>
   </div>
 
   <div class="stats">
     <div class="stat"><div class="k">이번 달 연습한 날</div><div class="v" id="sDays">0<small>일</small></div></div>
     <div class="stat"><div class="k">이번 달 연습 시간</div><div class="v" id="sTime">0<small>분</small></div></div>
     <div class="stat"><div class="k">연속 연습</div><div class="v" id="sStreak">0<small>일</small></div></div>
-    <div class="stat"><div class="k">전체 기록</div><div class="v" id="sAll">0<small>개</small></div></div>
+    <button class="stat stat-btn" id="openReport" type="button"><div class="k">연습 리포트 <span id="sAll"></span></div><div class="v">그래프 보기<span class="arr">›</span></div></button>
   </div>
 
   <div class="banner" id="setupBanner" hidden>
@@ -368,6 +426,36 @@
       <button class="btn dark full" id="wSave" type="submit">저장하기</button>
       <div class="hint" style="text-align:center">쓰는 중인 내용은 자동으로 임시 저장돼요.</div>
     </form>
+  </div>
+</div>
+
+<!-- 연습 리포트 -->
+<div class="modal" id="mReport" hidden>
+  <div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+    <div class="sheet-h"><h2 id="rTitle">연습 리포트</h2><button class="x" data-close>✕</button></div>
+    <div class="sheet-b">
+      <div class="seg" id="rSeg" role="tablist">
+        <button data-mode="day" role="tab">일간</button><button data-mode="week" role="tab">주간</button><button data-mode="month" role="tab">월간</button>
+      </div>
+      <div class="rnav"><button class="cal-nav" id="rPrev" aria-label="이전 기간"></button><div><b id="rLabel"></b><span id="rSub"></span></div><button class="cal-nav" id="rNext" aria-label="다음 기간"></button></div>
+      <div class="rtiles" id="rTiles"></div>
+      <div class="chart-card" id="rChart"></div>
+      <div class="rsec-h"><h3>곡별 연습 시간</h3><div class="seg small" id="rScope"><button data-scope="period">이 기간</button><button data-scope="all">전체 기간</button></div></div>
+      <div class="plist" id="rPieces"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 곡 한 개 자세히 -->
+<div class="modal" id="mPiece" hidden>
+  <div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+    <div class="sheet-h"><h2 id="pTitle"></h2><button class="x" data-close>✕</button></div>
+    <div class="sheet-b">
+      <div class="rtiles" id="pTiles"></div>
+      <div class="chart-card" id="pChart"></div>
+      <div class="rsec-h"><h3>연습한 날</h3></div>
+      <div class="daylist" id="pList"></div>
+    </div>
   </div>
 </div>
 
@@ -618,11 +706,13 @@ function renderSync(){
   const el = $('#sync'), t = $('#syncText'); const { url, pin } = cfg();
   const n = S.outbox.length;
   el.className = 'sync';
-  if (!url || !pin) { el.classList.add('off'); t.textContent = n ? `이 기기에 ${n}건 보관 중 · 시트 미연결` : '구글 시트 미연결'; }
-  else if (S.flushing) { el.classList.add('pending'); t.textContent = '구글 시트에 저장 중…'; }
-  else if (n) { el.classList.add('err'); t.textContent = `전송 대기 ${n}건 · 자동 재시도 중`; }
-  else if (S.error) { el.classList.add('err'); t.textContent = '연결 확인 필요'; }
-  else { t.textContent = S.lastSync ? `구글 시트 저장됨 · ${pad(S.lastSync.getHours())}:${pad(S.lastSync.getMinutes())} 동기화` : '구글 시트 연결됨'; }
+  let tip;
+  if (!url || !pin) { el.classList.add('off'); t.textContent = n ? `기기 보관 ${n}` : '미연결'; tip = n ? `이 기기에 ${n}건 보관 중 · 구글 시트 미연결` : '구글 시트 미연결'; }
+  else if (S.flushing) { el.classList.add('pending'); t.textContent = '저장 중'; tip = '구글 시트에 저장 중'; }
+  else if (n) { el.classList.add('err'); t.textContent = `대기 ${n}건`; tip = `전송 대기 ${n}건 · 자동으로 다시 보내는 중`; }
+  else if (S.error) { el.classList.add('err'); t.textContent = '연결 확인'; tip = '연결 확인 필요: ' + S.error.message; }
+  else { t.textContent = '저장됨'; tip = S.lastSync ? `구글 시트에 저장됨 · ${pad(S.lastSync.getHours())}:${pad(S.lastSync.getMinutes())} 동기화` : '구글 시트 연결됨'; }
+  el.title = tip; el.setAttribute('aria-label', tip);
 
   const b = $('#setupBanner');
   b.hidden = !!(url && pin);
@@ -642,7 +732,8 @@ function stats(){
   $('#sDays').innerHTML = `${days.size}<small>일</small>`;
   $('#sTime').innerHTML = mins >= 60 ? `${Math.floor(mins/60)}<small>시간</small> ${mins%60 ? (mins%60) + '<small>분</small>' : ''}` : `${mins}<small>분</small>`;
   $('#sStreak').innerHTML = `${streak}<small>일</small>`;
-  $('#sAll').innerHTML = `${S.entries.length}<small>개</small>`;
+  $('#sAll').textContent = S.entries.length ? `· 기록 ${S.entries.length}개` : '';
+  if (!$('#mReport').hidden) renderReport();
   $('#pieceList').innerHTML = [...new Set(S.entries.map(x => x.piece).filter(Boolean))].slice(0,50).map(p => `<option value="${esc(p)}">`).join('');
 }
 
@@ -765,7 +856,7 @@ function render(){
 }
 
 /* ---------- 모달 ---------- */
-function openModal(id){ $(id).hidden = false; const sh = $(id).querySelector('.sheet'); if (sh) sh.scrollTop = 0; document.body.style.overflow = 'hidden'; }
+function openModal(id){ document.body.appendChild($(id)); $(id).hidden = false; const sh = $(id).querySelector('.sheet'); if (sh) sh.scrollTop = 0; document.body.style.overflow = 'hidden'; }
 function closeModal(id){ $(id).hidden = true; if (!$$('.modal').some(m => !m.hidden)) document.body.style.overflow = ''; }
 $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) closeModal('#' + m.id); }));
 document.addEventListener('keydown', e => {
@@ -866,6 +957,204 @@ $('#wForm').onsubmit = async e => {
     toast('저장하지 못했어요. 창을 닫지 말고 다시 눌러 주세요 (' + err.message + ')', true);
   } finally { btn.disabled = false; }
 };
+
+/* =========================================================
+   연습 리포트 (일간 · 주간 · 월간 + 곡별)
+   ========================================================= */
+const ACC = '#D9823B', PREV = '#8E8A85';   // 현재 기간 / 지난 기간 (어두운 카드에서 검증한 색)
+const CHEV_L = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>';
+const CHEV_R = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>';
+const R = { mode: ls.get('ph:rmode') || 'month', off: 0, scope: 'period' };
+const addD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const today0 = () => { const t = new Date(); t.setHours(0,0,0,0); return t; };
+const mondayOf = d => addD(d, -((d.getDay() + 6) % 7));
+const md = d => `${d.getMonth()+1}.${d.getDate()}`;
+function minutesByDate(list = S.entries){ const m = new Map(); list.forEach(x => m.set(x.date, (m.get(x.date)||0) + (Number(x.minutes)||0))); return m; }
+function fmtH(m){ m = Math.round(m); if (m < 60) return `${m}분`; const h = Math.floor(m/60), r = m % 60; return r ? `${h}시간 ${r}분` : `${h}시간`; }
+function fmtTick(m){ if (m === 0) return '0'; if (m < 60) return `${m}분`; const h = m / 60; return Number.isInteger(h) ? `${h}시간` : `${h.toFixed(1)}시간`; }
+function niceStep(max){ const steps = [10,15,30,60,90,120,180,240,300,360,480,600,720,900,1200,1800,2400,3000,3600,4800,6000,9000,12000]; return steps.find(s => max / s <= 4) || 18000; }
+
+function periodOf(mode, off){
+  const t = today0();
+  if (mode === 'day') { const end = addD(t, -14*off), start = addD(end, -13); return { start, end, prevStart: addD(start, -14), prevEnd: addD(start, -1), label: off === 0 ? '최근 14일' : `${md(start)} – ${md(end)}`, sub: off === 0 ? `${md(start)} – ${md(end)}` : '', prevName: '이전 14일' }; }
+  if (mode === 'week') { const start = addD(mondayOf(t), -7*off), end = addD(start, 6); return { start, end, prevStart: addD(start, -7), prevEnd: addD(start, -1), label: off === 0 ? '이번 주' : off === 1 ? '지난주' : `${off}주 전`, sub: `${md(start)} – ${md(end)}`, curName: off === 0 ? '이번 주' : '이 주', prevName: off === 0 ? '지난주' : '그 전 주' }; }
+  const start = new Date(t.getFullYear(), t.getMonth() - off, 1), end = new Date(start.getFullYear(), start.getMonth() + 1, 0);
+  const prevStart = new Date(start.getFullYear(), start.getMonth() - 1, 1), prevEnd = new Date(start.getFullYear(), start.getMonth(), 0);
+  return { start, end, prevStart, prevEnd, label: `${start.getFullYear()}년 ${start.getMonth()+1}월`, sub: off === 0 ? '이번 달' : '', curName: `${start.getMonth()+1}월`, prevName: `${prevStart.getMonth()+1}월` };
+}
+function daysOf(a, b){ const out = []; for (let d = new Date(a); d <= b; d = addD(d, 1)) out.push(new Date(d)); return out; }
+
+function openReport(){ R.off = 0; R.scope = 'period'; openModal('#mReport'); renderReport(); }
+$('#openReport').onclick = openReport;
+$('#rPrev').innerHTML = CHEV_L; $('#rNext').innerHTML = CHEV_R;
+$('#rSeg').onclick = e => { const b = e.target.closest('[data-mode]'); if (!b) return; R.mode = b.dataset.mode; R.off = 0; ls.set('ph:rmode', R.mode); renderReport(); };
+$('#rPrev').onclick = () => { R.off++; renderReport(); };
+$('#rNext').onclick = () => { if (R.off > 0) { R.off--; renderReport(); } };
+$('#rScope').onclick = e => { const b = e.target.closest('[data-scope]'); if (!b) return; R.scope = b.dataset.scope; renderReport(); };
+
+function renderReport(){
+  $$('#rSeg button').forEach(b => b.setAttribute('aria-selected', b.dataset.mode === R.mode));
+  $$('#rScope button').forEach(b => b.setAttribute('aria-selected', b.dataset.scope === R.scope));
+  const P = periodOf(R.mode, R.off); const t = today0();
+  $('#rLabel').textContent = P.label; $('#rSub').textContent = P.sub || '';
+  $('#rNext').disabled = R.off === 0;
+  const map = minutesByDate();
+  const cur = daysOf(P.start, P.end), prev = daysOf(P.prevStart, P.prevEnd);
+  const curUpTo = cur.filter(d => d <= t);                       // 오늘까지만
+  const sum = ds => ds.reduce((a, d) => a + (map.get(ymd(d)) || 0), 0);
+  const total = sum(curUpTo);
+  const prevSame = sum(prev.slice(0, curUpTo.length));            // 지난 기간의 같은 시점까지
+  const days = curUpTo.filter(d => map.get(ymd(d))).length;
+  const diff = total - prevSame;
+  const cmpName = R.mode === 'day' ? '이전 14일' : (R.mode === 'week' ? (R.off === 0 ? '지난주' : '그 전 주') : '지난달') + (curUpTo.length < cur.length ? ' 같은 때' : '');
+  $('#rTiles').innerHTML = `
+    <div class="rtile"><div class="k">총 연습 시간</div><div class="v">${fmtH(total)}</div><div class="d ${diff > 0 ? 'up' : diff < 0 ? 'down' : ''}">${diff === 0 ? `${cmpName}와 같아요` : `${cmpName}보다 ${diff > 0 ? '▲' : '▼'} ${fmtH(Math.abs(diff))}`}</div></div>
+    <div class="rtile"><div class="k">연습한 날</div><div class="v">${days}일</div><div class="d">${curUpTo.length}일 중</div></div>
+    <div class="rtile"><div class="k">하루 평균</div><div class="v">${fmtH(curUpTo.length ? total / curUpTo.length : 0)}</div><div class="d">연습한 날 평균 ${fmtH(days ? total / days : 0)}</div></div>`;
+
+  if (R.mode === 'day') {
+    drawBars($('#rChart'), { title: '하루 연습 시간', sub: `${md(P.start)} – ${md(P.end)} · 날짜를 누르면 자세히 보여요`,
+      labels: cur.map(d => `${d.getMonth()+1}.${d.getDate()}`), values: cur.map(d => d <= t ? (map.get(ymd(d)) || 0) : null),
+      labelEvery: 2,
+      tip: i => { const k = ymd(cur[i]); const list = S.entries.filter(x => x.date === k); return `<b>${fmtDateLong(k).replace(/^\d+년 /, '')}</b>${list.length ? list.slice(0, 4).map(x => `<div>${esc(x.piece)} <span class="muted">${fmtH(x.minutes || 0)}</span></div>`).join('') + (list.length > 4 ? `<div class="muted">외 ${list.length - 4}개</div>` : '') : '<div class="muted">기록 없음</div>'}<div style="margin-top:4px">합계 <b style="display:inline">${fmtH(map.get(k) || 0)}</b></div>`; } });
+  } else {
+    const cum = (ds, upTo) => { let a = 0; return ds.map(d => { if (upTo && d > upTo) return null; a += map.get(ymd(d)) || 0; return a; }); };
+    const n = Math.max(cur.length, R.mode === 'month' ? 31 : 7);
+    const labels = R.mode === 'week' ? ['월','화','수','목','금','토','일'] : Array.from({ length: n }, (_, i) => `${i+1}일`);
+    const curName = P.curName, prevName = P.prevName;
+    const lastIdx = curUpTo.length - 1;
+    drawCumulative($('#rChart'), {
+      title: R.mode === 'week' ? `${prevName}와 비교` : '지난달과 비교', sub: R.mode === 'week' ? '월요일부터 쌓인 누적 연습 시간' : '1일부터 쌓인 누적 연습 시간',
+      labels, labelEvery: R.mode === 'week' ? 1 : null, curName, prevName,
+      cur: cum(cur, t), prev: cum(prev),
+      tipTitle: i => R.mode === 'week' ? `${labels[i]}요일까지 누적` : `${i+1}일까지 누적`,
+      curNote: i => (R.off === 0 && i > lastIdx && lastIdx >= 0) ? ` <span class="muted">(오늘 ${R.mode === 'week' ? labels[lastIdx] + '요일' : (lastIdx + 1) + '일'}까지)</span>` : ''
+    });
+  }
+  renderPieceList(R.scope === 'all' ? S.entries : S.entries.filter(x => { const d = parseYmdLocal(x.date); return d >= P.start && d <= P.end; }), R.scope === 'all' ? '전체 기간' : P.label);
+}
+function parseYmdLocal(s){ const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); }
+
+/* 곡별 묶기: 띄어쓰기·대소문자가 달라도 같은 곡으로 */
+function groupPieces(list){
+  const g = new Map();
+  list.forEach(x => { const k = normName(x.piece) || '(곡 이름 없음)'; if (!g.has(k)) g.set(k, { key: k, name: x.piece || '(곡 이름 없음)', minutes: 0, entries: [], lastDate: '' }); const o = g.get(k); o.minutes += Number(x.minutes) || 0; o.entries.push(x); if (x.date >= o.lastDate) { o.lastDate = x.date; o.name = x.piece || o.name; } });
+  return [...g.values()].sort((a, b) => b.minutes - a.minutes || b.lastDate.localeCompare(a.lastDate));
+}
+function renderPieceList(list, scopeLabel){
+  const groups = groupPieces(list); const total = groups.reduce((a, g) => a + g.minutes, 0); const max = groups[0]?.minutes || 1;
+  $('#rPieces').innerHTML = groups.length ? groups.map(g => `<button class="prow" data-key="${esc(g.key)}"><b>${esc(g.name)}</b><span class="t">${fmtH(g.minutes)}</span><span class="bar"><i style="width:${Math.max(2, g.minutes / max * 100)}%"></i></span><span class="meta">${total ? Math.round(g.minutes / total * 100) : 0}% · ${new Set(g.entries.map(e => e.date)).size}일 연습 · 마지막 ${g.lastDate.slice(5).replace('-', '.')}</span></button>`).join('')
+    : `<div class="cal-empty">${esc(scopeLabel)}에는 기록이 없어요</div>`;
+}
+$('#rPieces').onclick = e => { const b = e.target.closest('[data-key]'); if (b) openPiece(b.dataset.key); };
+
+/* 곡 한 개: 전체 기간 */
+function openPiece(key){
+  const list = S.entries.filter(x => (normName(x.piece) || '(곡 이름 없음)') === key).sort((a, b) => b.date.localeCompare(a.date));
+  if (!list.length) return;
+  const total = list.reduce((a, x) => a + (Number(x.minutes) || 0), 0);
+  const dates = [...new Set(list.map(x => x.date))].sort();
+  $('#pTitle').textContent = list[0].piece || '(곡 이름 없음)';
+  $('#pTiles').innerHTML = `
+    <div class="rtile"><div class="k">총 연습 시간</div><div class="v">${fmtH(total)}</div><div class="d">${list.length}번 기록</div></div>
+    <div class="rtile"><div class="k">연습한 날</div><div class="v">${dates.length}일</div><div class="d">한 번에 평균 ${fmtH(total / list.length)}</div></div>
+    <div class="rtile"><div class="k">처음 연습</div><div class="v">${dates[0].slice(2).replaceAll('-', '.')}</div><div class="d">마지막 ${dates[dates.length-1].slice(5).replace('-', '.')}</div></div>`;
+  // 최근 12주 주별 연습 시간
+  const wk0 = mondayOf(today0()); const weeks = Array.from({ length: 12 }, (_, i) => addD(wk0, -7 * (11 - i)));
+  const pm = minutesByDate(list);
+  const vals = weeks.map(w => daysOf(w, addD(w, 6)).reduce((a, d) => a + (pm.get(ymd(d)) || 0), 0));
+  openModal('#mPiece');
+  drawBars($('#pChart'), { title: '주별 연습 시간', sub: '최근 12주', labels: weeks.map(w => md(w)), values: vals, labelEvery: 2,
+    tip: i => `<b>${md(weeks[i])} – ${md(addD(weeks[i], 6))}</b><div>${fmtH(vals[i])}</div>` });
+  $('#pList').innerHTML = list.map(x => `<button data-id="${esc(x.id)}"><div class="th" style="${photoSrc(x) ? `background-image:url('${esc(photoSrc(x,200))}')` : `background:${warm(x.minutes)}`}"></div><div><b>${fmtDateLong(x.date)}</b><span>${fmtH(x.minutes || 0)}${x.memo ? ' · ' + esc(x.memo.split('\n')[0].slice(0, 40)) : ''}</span></div></button>`).join('');
+}
+$('#pList').onclick = e => { const b = e.target.closest('[data-id]'); if (b) openView(b.dataset.id); };
+
+/* ---------- 차트 공통 ---------- */
+let CW = 680, CH = 280, PL = 58, PR = 20, PT = 22, PB = 34;
+// 화면 폭에 맞춰 그리기 (휴대폰에서도 글씨가 작아지지 않게)
+function sizeChart(card){ const w = card.clientWidth || Math.min(760, innerWidth) - 60; CW = Math.round(Math.max(300, Math.min(680, w - 20))); CH = CW < 480 ? 230 : 280; PL = CW < 480 ? 50 : 58; PR = CW < 480 ? 14 : 20; }
+function svgEl(tag, attrs){ return `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k}="${v}"`).join(' ')}/>`; }
+function axes(maxV, labels, xAt, every){
+  const step = niceStep(Math.max(maxV, 1)); const top = Math.max(step, Math.ceil(maxV / step) * step);
+  const y = v => PT + (CH - PT - PB) * (1 - v / top);
+  let g = '';
+  for (let v = 0; v <= top + 0.001; v += step) g += svgEl('line', { x1: PL, x2: CW - PR, y1: y(v), y2: y(v), stroke: '#2f2d33', 'stroke-width': 1 }) + `<text x="${PL - 10}" y="${y(v) + 4}" text-anchor="end">${fmtTick(v)}</text>`;
+  const n = labels.length; const ev = every || Math.ceil(n / 7);
+  labels.forEach((l, i) => { const last = i === n - 1; if (i % ev === 0 || (last && every == null)) { if (last && every == null && i % ev !== 0 && (i % ev) < ev / 2) return; g += `<text x="${xAt(i)}" y="${CH - 10}" text-anchor="middle">${l}</text>`; } });
+  return { g, y };
+}
+function attachHover(card, n, xAt, show){
+  const svg = card.querySelector('svg'); const tip = card.querySelector('.ctip'); const hl = svg.querySelector('.hl');
+  const pick = ev => { const r = svg.getBoundingClientRect(); const x = (ev.clientX - r.left) / r.width * CW; let best = 0, bd = 1e9; for (let i = 0; i < n; i++) { const d = Math.abs(xAt(i) - x); if (d < bd) { bd = d; best = i; } } return best; };
+  const move = ev => {
+    const i = pick(ev); const html = show(i, hl); if (html == null) { tip.hidden = true; return; }
+    tip.innerHTML = html; tip.hidden = false;
+    const r = svg.getBoundingClientRect(), cr = card.getBoundingClientRect();
+    const px = r.left - cr.left + xAt(i) / CW * r.width; const w = tip.offsetWidth;
+    tip.style.left = Math.min(Math.max(8, px - w / 2), card.clientWidth - w - 8) + 'px';
+    tip.style.top = (r.top - cr.top + 18) + 'px';
+  };
+  svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move);
+  svg.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') { tip.hidden = true; hl.innerHTML = ''; } });
+}
+
+/* 누적 선 그래프: 이번 기간(주황 실선) vs 지난 기간(회색 점선) */
+function drawCumulative(card, o){
+  sizeChart(card);
+  const n = o.labels.length; const xAt = i => PL + (CW - PL - PR) * (n === 1 ? 0 : i / (n - 1));
+  const maxV = Math.max(0, ...o.cur.filter(v => v != null), ...o.prev);
+  const { g, y } = axes(maxV, o.labels, xAt, o.labelEvery);
+  const path = arr => arr.map((v, i) => v == null ? null : `${xAt(i)},${y(v)}`).filter(Boolean);
+  const pp = path(o.prev), cp = path(o.cur);
+  const lastI = o.cur.reduce((a, v, i) => v != null ? i : a, -1);
+  let svg = g;
+  if (pp.length > 1) svg += `<polyline points="${pp.join(' ')}" fill="none" stroke="${PREV}" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if (cp.length) {
+    svg += `<defs><linearGradient id="ga${card.id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${ACC}" stop-opacity=".28"/><stop offset="1" stop-color="${ACC}" stop-opacity="0"/></linearGradient></defs>`;
+    if (cp.length > 1) svg += `<polygon points="${xAt(0)},${y(0)} ${cp.join(' ')} ${xAt(lastI)},${y(0)}" fill="url(#ga${card.id})"/>`;
+    svg += `<polyline points="${cp.join(' ')}" fill="none" stroke="${ACC}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const lv = o.cur[lastI]; svg += `<circle cx="${xAt(lastI)}" cy="${y(lv)}" r="5.5" fill="${ACC}" stroke="#1C1B1F" stroke-width="2"/>`;
+    svg += `<text x="${Math.min(xAt(lastI), CW - PR - 30)}" y="${y(lv) - 13}" text-anchor="middle" style="fill:#f3efe9;font-weight:800;font-size:14px">${fmtH(lv)}</text>`;
+  }
+  svg += '<g class="hl"></g>';
+  card.innerHTML = `<h4>${esc(o.title)}</h4><div class="cs">${esc(o.sub)}</div>
+    <div class="legend"><span><i></i>${esc(o.curName)}</span><span><i class="prev"></i>${esc(o.prevName)}</span></div>
+    <svg viewBox="0 0 ${CW} ${CH}" role="img" aria-label="${esc(o.title)}">${svg}</svg><div class="ctip" hidden></div>`;
+  attachHover(card, n, xAt, (i, hl) => {
+    const cv = o.cur[i] != null ? o.cur[i] : (lastI >= 0 ? o.cur[lastI] : null); const pv = o.prev[i];
+    hl.innerHTML = svgEl('line', { x1: xAt(i), x2: xAt(i), y1: PT, y2: CH - PB, stroke: '#77726c', 'stroke-width': 1 })
+      + (pv != null ? `<circle cx="${xAt(i)}" cy="${y(pv)}" r="5" fill="${PREV}" stroke="#1C1B1F" stroke-width="2"/>` : '')
+      + (o.cur[i] != null ? `<circle cx="${xAt(i)}" cy="${y(o.cur[i])}" r="5" fill="${ACC}" stroke="#1C1B1F" stroke-width="2"/>` : '');
+    return `<b>${esc(o.tipTitle(i))}</b>`
+      + `<div><span class="sw2" style="background:${ACC}"></span>${esc(o.curName)} ${cv != null ? fmtH(cv) : '-'}${o.curNote(i)}</div>`
+      + `<div><span class="sw2" style="background:${PREV}"></span>${esc(o.prevName)} ${pv != null ? fmtH(pv) : '-'}</div>`;
+  });
+}
+
+/* 막대 그래프 (하루 · 주별) */
+function drawBars(card, o){
+  sizeChart(card);
+  const n = o.labels.length; const band = (CW - PL - PR) / n; const xAt = i => PL + band * (i + .5);
+  const maxV = Math.max(0, ...o.values.filter(v => v != null));
+  const { g, y } = axes(maxV, o.labels, xAt, o.labelEvery);
+  const bw = Math.min(28, band * .62);
+  let svg = g;
+  o.values.forEach((v, i) => {
+    if (!v) return; const x = xAt(i) - bw / 2, yt = y(v), yb = y(0), r = Math.min(4, (yb - yt) / 2);
+    svg += `<path d="M${x},${yb} V${yt + r} Q${x},${yt} ${x + r},${yt} H${x + bw - r} Q${x + bw},${yt} ${x + bw},${yt + r} V${yb} Z" fill="${ACC}"/>`;
+  });
+  svg += '<g class="hl"></g>';
+  card.innerHTML = `<h4>${esc(o.title)}</h4><div class="cs">${esc(o.sub)}</div>
+    ${maxV ? '' : '<div class="cempty">이 기간에는 아직 기록이 없어요</div>'}
+    <svg viewBox="0 0 ${CW} ${CH}" role="img" aria-label="${esc(o.title)}" ${maxV ? '' : 'hidden'}>${svg}</svg><div class="ctip" hidden></div>`;
+  if (!maxV) return;
+  attachHover(card, n, xAt, (i, hl) => {
+    if (o.values[i] == null) { hl.innerHTML = ''; return null; }
+    hl.innerHTML = `<rect x="${xAt(i) - band / 2}" y="${PT}" width="${band}" height="${CH - PT - PB}" fill="#ffffff" opacity=".06" rx="6"/>`;
+    return o.tip(i);
+  });
+}
 
 /* ---------- 타이머 앱 캡처 → 기록 ---------- */
 // 글자 인식 결과에서 '과목 이름 + 시:분:초'를 찾아내요 (예: 바흐 1:47:23)

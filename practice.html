@@ -542,6 +542,11 @@
           공개 캘린더는 주소를 아는 사람이면 볼 수 있어요. 주소는 구글 쪽 설정에만 저장되고 사이트 파일에는 들어가지 않아요.
         </details>
       </div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+      <div class="f"><label class="l">📲 열품타 자동 기록 (아이폰 단축어)</label>
+        <div class="hint" style="margin-top:0">단축어의 「URL의 콘텐츠 가져오기」에 넣을 주소예요.</div>
+        <button class="btn ghost" id="cCopyExec" type="button" style="margin-top:8px">웹 앱 주소 복사</button>
+      </div>
       </div>
       <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
       <div class="f"><label class="l">기록 보관</label>
@@ -1308,6 +1313,10 @@ $('#calList').addEventListener('click', e => {
     list[i] = { ...list[i], name: n.trim().slice(0, 30) }; saveCalList(list, '이름을 바꿨어요');
   }
 });
+$('#cCopyExec').onclick = async () => {
+  const u = cfg().url; if (!u) return;
+  try { await navigator.clipboard.writeText(u); toast('웹 앱 주소를 복사했어요'); } catch { prompt('이 주소를 복사하세요', u); }
+};
 $('#cCopyFeed').onclick = async () => {
   const u = feedUrl(); if (!u) return;
   try { await navigator.clipboard.writeText(u); toast('구독 주소를 복사했어요'); } catch { prompt('이 주소를 복사하세요', u); }

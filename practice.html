@@ -1166,15 +1166,14 @@ function drawBars(card, o){
 function parseTimerText(text, today = new Date()){
   const T = /(\d{1,2})\s*[:：;]\s*(\d{2})\s*[:：;]\s*(\d{2})/;
   const STOP = /^(타이머|교재|통계|플래너|일|주|월|그룹|오늘|D-\S*|\?|\+\d+|더보기|설정|과목|과목 추가|공부|휴식)$/;
-  const dm = /(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?\s*\(\s*[월화수목금토일]\s*\)/.exec(text);
-  let date = ymd(today);
-  if (dm) { let y = today.getFullYear(); const d = new Date(y, +dm[1]-1, +dm[2]); if (d > today) y--; date = `${y}-${pad(+dm[1])}-${pad(+dm[2])}`; }
-  const lines = String(text).split(/\r?\n/).map(l => l.replace(/[▶►▷⏵⋮︙…•·]/g, ' ').replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const lines = String(text).split(/\r?\n/).map(l => l.replace(/[▶►▷⏵⋮︙…•]/g, ' ').replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const fd = findTimerDate(lines, today);
+  const date = fd.date;
   const pairs = [], names = [], times = [];
   const toSec = m => (+m[1])*3600 + (+m[2])*60 + (+m[3]);
   const hms = m => `${+m[1]}:${m[2]}:${m[3]}`;
-  for (const l of lines) {
-    if (dm && l.includes(dm[0].replace(/\s+/g,' ').trim())) continue;
+  for (const [idx, l] of lines.entries()) {
+    if (fd.skip.includes(idx)) continue;
     const tm = T.exec(l);
     if (tm) {
       const name = l.replace(T, '').replace(/^[\s:.\-]+|[\s:.\-]+$/g, '').trim();
@@ -1192,7 +1191,26 @@ function parseTimerText(text, today = new Date()){
   if (totalIdx >= 0) times.splice(totalIdx, 1);
   const rows = [...pairs];
   names.forEach((n, i) => { if (times[i]) rows.push({ name: n, ...times[i] }); });
-  return { date, rows: rows.map(r => ({ ...r, minutes: r.sec > 0 ? Math.max(1, Math.round(r.sec / 60)) : 0 })) };
+  return { date, dateFound: fd.found, rows: rows.map(r => ({ ...r, minutes: r.sec > 0 ? Math.max(1, Math.round(r.sec / 60)) : 0 })) };
+}
+// 캡처 위쪽 날짜 찾기 (서버 Code.gs의 findTimerDate_와 같은 규칙)
+function findTimerDate(lines, today = new Date()){
+  const WD = '[월화수목금토일]';
+  const pats = [
+    new RegExp('(\\d{1,2})\\s*[.,·]\\s*(\\d{1,2})\\s*[.,]?\\s*[(（]?\\s*' + WD),
+    /(\d{1,2})\s*월\s*(\d{1,2})\s*일/,
+    /^[^\d:]{0,6}(\d{1,2})\s*[.,]\s*(\d{1,2})\s*[.,]?\s*(?:[(（].*)?(?:[+＋*]\s*\d)?$/
+  ];
+  const todayS = ymd(today);
+  for (const re of pats) for (let i = 0; i < Math.min(lines.length, 12); i++) {
+    const m = re.exec(lines[i]); if (!m) continue;
+    const mo = +m[1], da = +m[2]; if (mo < 1 || mo > 12 || da < 1 || da > 31) continue;
+    let y = today.getFullYear(); if (`${y}-${pad(mo)}-${pad(da)}` > todayS) y--;
+    const skip = [i]; if (lines[i+1] && new RegExp('^[(（]?\\s*' + WD + '\\s*[)）]?\\s*([+＋*]\\s*\\d)?$').test(lines[i+1])) skip.push(i+1);
+    return { date: `${y}-${pad(mo)}-${pad(da)}`, found: true, skip };
+  }
+  const d = new Date(today); if (d.getHours() < 5) d.setDate(d.getDate() - 1);
+  return { date: ymd(d), found: false, skip: [] };
 }
 const normName = s => String(s || '').replace(/\s+/g, '').toLowerCase();
 let ocrRows = [];

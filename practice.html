@@ -90,6 +90,44 @@
   .piece li .d{font-weight:700;width:96px;flex:none}
   .piece li .mm{color:var(--sub);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
+  /* ---------- 달력 머리 (‹ 2026년 12월 ›) ---------- */
+  .cal-h{display:flex;align-items:center;justify-content:space-between;margin:34px 0 6px}
+  .cal-h h3{margin:0;font-size:30px;font-weight:800;letter-spacing:-.04em}
+  .cal-nav{width:56px;height:56px;border-radius:16px;border:0;background:var(--surface);font-size:30px;line-height:1;color:var(--ink-2);cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  .cal-nav:hover:not(:disabled){background:var(--surface-2)}
+  .cal-nav:disabled{opacity:.35;cursor:default}
+  .cal-sum{text-align:center;color:var(--sub);font-size:14px;font-weight:600;margin-bottom:26px}
+  .cal-today{border:0;background:none;color:var(--point);font:inherit;font-weight:800;cursor:pointer;padding:0;text-decoration:underline}
+  .wk span.sun{color:#d4574b}
+
+  /* ---------- 피드 (게시글) ---------- */
+  .posts{max-width:500px;margin:18px auto 0;display:flex;flex-direction:column;gap:22px}
+  .post{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .post-h{display:flex;align-items:center;gap:10px;padding:12px 14px}
+  .post-h .av{width:38px;height:38px;border-radius:50%;background:var(--bg);border:1px solid var(--line);padding:5px}
+  .post-h .who{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+  .post-h .who b{font-size:14px}
+  .post-h .who span{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .post-more{margin-left:auto;border:0;background:none;font-size:22px;cursor:pointer;color:var(--ink-2);padding:4px 6px;line-height:1}
+  .pend-chip{margin-left:auto;font-size:11px;font-weight:800;background:#e19a2b;color:#fff;border-radius:6px;padding:2px 6px}
+  .pend-chip+.post-more{margin-left:4px}
+  .post-media{background:#111;cursor:pointer}
+  .post-media img{width:100%;max-height:620px;object-fit:cover}
+  .post-media.broken{display:none}
+  .post-cover{aspect-ratio:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:30px;text-align:center}
+  .pc-in{display:flex;flex-direction:column;gap:10px;align-items:center}
+  .pc-in b{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.3;word-break:keep-all}
+  .pc-date{font-size:14px;font-weight:700;opacity:.75}
+  .pc-min{font-size:16px;font-weight:800;border:1.5px solid currentColor;border-radius:999px;padding:4px 12px;opacity:.85}
+  .post-act{display:flex;gap:14px;padding:12px 16px 4px;font-size:14px;font-weight:700;color:var(--ink-2)}
+  .post-act:empty{display:none}
+  .post-body{padding:4px 16px 0;font-size:15px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+  .post-body b{font-weight:800}
+  .post-body.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .see-more{border:0;background:none;color:var(--sub);font:inherit;font-size:14px;padding:2px 16px 0;cursor:pointer}
+  .post-time{display:block;padding:8px 16px 16px;font-size:12px;color:var(--sub)}
+  .feed-sentinel,.feed-end{text-align:center;color:var(--sub);font-size:14px;padding:30px 0 10px}
+
   .empty{text-align:center;color:var(--sub);padding:80px 0;line-height:1.8;font-size:15px}
   .empty b{color:var(--ink);font-size:18px}
 
@@ -161,7 +199,11 @@
     .banner{font-size:14px;padding:14px 16px}.banner button{width:100%;padding:13px}
     .vtabs{top:calc(56px + env(safe-area-inset-top));margin-top:22px}
     .vtab{height:54px}.vtab svg{width:26px;height:26px}
-    .month h3{font-size:20px;margin:34px 0 16px}
+    .cal-h{margin:22px 0 4px}.cal-h h3{font-size:23px}.cal-nav{width:46px;height:46px;border-radius:13px;font-size:26px}
+    .cal-sum{font-size:13px;margin-bottom:18px}
+    .posts{margin-top:12px;gap:16px}
+    .post{border-radius:14px}
+    .pc-in b{font-size:26px}
     .wk span{font-size:13px;padding-bottom:8px}
     .day{font-size:16px}
     .grid{gap:3px;margin-top:10px}.tile{border-radius:4px}
@@ -220,11 +262,11 @@
   </div>
 
   <div class="vtabs" role="tablist">
-    <button class="vtab" role="tab" data-view="feed" aria-label="모아보기">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3.2 2.6"><circle cx="12" cy="12" r="9"/></svg><span class="lbl">모아보기</span>
+    <button class="vtab" role="tab" data-view="feed" aria-label="피드">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3" width="17" height="18" rx="3"/><path d="M3.5 14.5h17M7.5 17.8h5"/><circle cx="9" cy="8.3" r="1.6"/><path d="m20.5 11.5-4.5-4-6.5 7"/></svg><span class="lbl">피드</span>
     </button>
-    <button class="vtab" role="tab" data-view="pieces" aria-label="곡별">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="lbl">곡별</span>
+    <button class="vtab" role="tab" data-view="story" aria-label="스토리">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3.2 2.6"><circle cx="12" cy="12" r="9"/></svg><span class="lbl">스토리</span>
     </button>
     <button class="vtab" role="tab" data-view="calendar" aria-label="달력">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 9h18"/><text x="12" y="18.3" text-anchor="middle" font-size="8.5" font-weight="800" fill="currentColor" stroke="none" font-family="Pretendard Variable, sans-serif" id="calIconDay">5</text></svg><span class="lbl">달력</span>
@@ -232,7 +274,7 @@
   </div>
 
   <section id="v-feed"></section>
-  <section id="v-pieces" hidden></section>
+  <section id="v-story" hidden></section>
   <section id="v-calendar" hidden></section>
 </main>
 
@@ -385,7 +427,7 @@ const DB = {
 };
 
 /* ---------- 상태 ---------- */
-const S = { server: [], outbox: [], entries: [], view: ls.get('ph:view') || 'calendar', flushing: false, lastSync: null, error: null, sheetUrl: ls.get('ph:sheetUrl') || '' };
+const S = { server: [], outbox: [], entries: [], view: ['feed','story','calendar'].includes(ls.get('ph:view')) ? ls.get('ph:view') : 'feed', feedCount: 10, calY: new Date().getFullYear(), calM: new Date().getMonth(), flushing: false, lastSync: null, error: null, sheetUrl: ls.get('ph:sheetUrl') || '' };
 const cfg = () => ({ url: (ls.get('ph:url') || (window.PH_CONFIG && PH_CONFIG.APPS_SCRIPT_URL) || '').trim(), pin: (ls.get('ph:pin') || '').trim() });
 
 function merge(){
@@ -505,33 +547,66 @@ const warm = mins => { const t = Math.min((Number(mins)||0) / 120, 1); const l =
 
 function renderCalendar(){
   const el = $('#v-calendar'); const map = byDate(); const today = todayStr();
-  const now = new Date(); let start = new Date(now.getFullYear(), now.getMonth() - 2, 1);
-  const first = S.entries.length ? S.entries[S.entries.length-1].date : null;
-  if (first) { const [y,m] = first.split('-').map(Number); const f = new Date(y, m-1, 1); if (f < start) start = f; }
-  let html = '<div class="months">';
-  for (let d = new Date(start); d <= now; d.setMonth(d.getMonth()+1)) {
-    const y = d.getFullYear(), m = d.getMonth(); const off = new Date(y, m, 1).getDay(); const last = new Date(y, m+1, 0).getDate();
-    html += `<div class="month"><h3>${y}년 ${m+1}월</h3><div class="wk">${WD.map(w=>`<span>${w}</span>`).join('')}</div><div class="days">`;
-    html += '<span></span>'.repeat(off);
-    for (let day = 1; day <= last; day++) {
-      const key = `${y}-${pad(m+1)}-${pad(day)}`; const list = map.get(key) || [];
-      const future = key > today; const cls = ['day']; let style = '';
-      if (future) cls.push('future'); if (key === today) cls.push('today');
-      if (list.length) {
-        cls.push('has'); const withPhoto = list.find(x => photoSrc(x));
-        const mins = list.reduce((a,x)=>a+(Number(x.minutes)||0),0);
-        if (withPhoto) style = `background-color:${warm(mins)};background-image:url('${esc(photoSrc(withPhoto, 300))}')`;
-        else { cls.push('nophoto'); style = `background:${warm(mins)};color:${mins >= 60 ? '#fff' : 'var(--ink)'}`; }
-      }
-      html += `<button class="${cls.join(' ')}" data-date="${key}" style="${style}" ${future ? 'disabled' : ''} aria-label="${key}${list.length ? ' 기록 ' + list.length + '개' : ''}"><span class="n">${day}</span>${list.length > 1 ? `<span class="cnt">${list.length}</span>` : ''}</button>`;
+  const now = new Date(); const y = S.calY, m = S.calM;
+  const isCurrent = y === now.getFullYear() && m === now.getMonth();
+  const off = new Date(y, m, 1).getDay(); const last = new Date(y, m+1, 0).getDate();
+  const ym = `${y}-${pad(m+1)}`;
+  const mList = S.entries.filter(x => x.date.startsWith(ym));
+  const mDays = new Set(mList.map(x => x.date)).size, mMin = mList.reduce((a,x)=>a+(Number(x.minutes)||0),0);
+  let html = `<div class="months"><div class="cal-h">
+      <button class="cal-nav" data-nav="-1" aria-label="이전 달"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+      <h3>${y}년 ${m+1}월</h3>
+      <button class="cal-nav" data-nav="1" aria-label="다음 달" ${isCurrent ? 'disabled' : ''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <div class="cal-sum">${mDays ? `${mDays}일 연습 · 총 ${fmtMin(mMin)}` : '이 달에는 아직 기록이 없어요'}${isCurrent ? '' : ' · <button class="cal-today" data-today>오늘로</button>'}</div>
+    <div class="wk">${WD.map((w,i)=>`<span class="${i===0?'sun':''}">${w}</span>`).join('')}</div><div class="days">`;
+  html += '<span></span>'.repeat(off);
+  for (let day = 1; day <= last; day++) {
+    const key = `${ym}-${pad(day)}`; const list = map.get(key) || [];
+    const future = key > today; const cls = ['day']; let style = '';
+    if (future) cls.push('future'); if (key === today) cls.push('today');
+    if (list.length) {
+      cls.push('has'); const withPhoto = list.find(x => photoSrc(x));
+      const mins = list.reduce((a,x)=>a+(Number(x.minutes)||0),0);
+      if (withPhoto) style = `background-color:${warm(mins)};background-image:url('${esc(photoSrc(withPhoto, 300))}')`;
+      else { cls.push('nophoto'); style = `background:${warm(mins)};color:${mins >= 60 ? '#fff' : 'var(--ink)'}`; }
     }
-    html += '</div></div>';
+    html += `<button class="${cls.join(' ')}" data-date="${key}" style="${style}" ${future ? 'disabled' : ''} aria-label="${key}${list.length ? ' 기록 ' + list.length + '개' : ''}"><span class="n">${day}</span>${list.length > 1 ? `<span class="cnt">${list.length}</span>` : ''}</button>`;
   }
-  el.innerHTML = html + '</div>';
+  el.innerHTML = html + '</div></div>';
+}
+function moveMonth(d){
+  const now = new Date(); let y = S.calY, m = S.calM + d;
+  if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; }
+  if (y > now.getFullYear() || (y === now.getFullYear() && m > now.getMonth())) return;
+  S.calY = y; S.calM = m; renderCalendar();
 }
 
+/* ---------- 피드 (인스타그램 게시글처럼, 최신순) ---------- */
 function renderFeed(){
   const el = $('#v-feed');
+  if (!S.entries.length) { el.innerHTML = `<div class="empty"><b>아직 기록이 없어요</b><br>오른쪽 아래 ＋ 버튼으로 오늘 연습을 남겨 보세요.</div>`; return; }
+  const list = S.entries.slice(0, S.feedCount);
+  el.innerHTML = '<div class="posts">' + list.map(x => {
+    const src = photoSrc(x, 1080); const long = (x.memo || '').length > 90 || (x.memo || '').split('\n').length > 3;
+    return `<article class="post" data-id="${esc(x.id)}">
+      <header class="post-h"><img class="av" src="logo.svg" alt=""><div class="who"><b>염지의 피아노 하우스</b><span>${esc(x.piece || '연습')}</span></div>${x.pending ? '<span class="pend-chip">전송 대기</span>' : ''}<button class="post-more" data-open aria-label="자세히">⋯</button></header>
+      ${src ? `<div class="post-media" data-open><img src="${esc(src)}" alt="" loading="lazy"></div>`
+            : `<div class="post-cover" data-open style="background:${warm(x.minutes)}"><div class="pc-in" style="color:${Number(x.minutes) >= 60 ? '#fff' : 'var(--ink)'}"><span class="pc-date">${fmtDateLong(x.date).replace(/^\d+년 /,'')}</span><b>${esc(x.piece || '연습')}</b>${x.minutes ? `<span class="pc-min">${fmtMin(x.minutes)}</span>` : ''}</div></div>`}
+      <div class="post-act">${x.minutes ? `<span>⏱ ${fmtMin(x.minutes)}</span>` : ''}${x.rating ? `<span>${'🎵'.repeat(x.rating)}</span>` : ''}</div>
+      ${x.memo ? `<div class="post-body${long ? ' clamp' : ''}"><b>${esc(x.piece)}</b> ${esc(x.memo)}</div>${long ? '<button class="see-more">더 보기</button>' : ''}` : ''}
+      <time class="post-time">${fmtDateLong(x.date)}</time>
+    </article>`;
+  }).join('') + '</div>' + (S.entries.length > S.feedCount ? '<div class="feed-sentinel" id="feedMore">이전 기록 불러오는 중…</div>' : '<div class="feed-end">처음 기록까지 다 봤어요 🎹</div>');
+  el.querySelectorAll('.post-media img').forEach(img => img.addEventListener('error', () => { const m = img.closest('.post-media'); m.classList.add('broken'); img.remove(); }));
+  const sen = $('#feedMore');
+  if (sen) { feedObs.disconnect(); feedObs.observe(sen); }
+}
+const feedObs = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { S.feedCount += 10; renderFeed(); } }, { rootMargin: '600px' });
+
+/* ---------- 스토리 (모아보기 그리드) ---------- */
+function renderStory(){
+  const el = $('#v-story');
   if (!S.entries.length) { el.innerHTML = `<div class="empty"><b>아직 기록이 없어요</b><br>오른쪽 아래 ＋ 버튼으로 오늘 연습을 남겨 보세요.</div>`; return; }
   let html = '<div class="grid">'; let prev = '';
   for (const x of S.entries) {
@@ -551,26 +626,14 @@ function renderFeed(){
   }));
 }
 
-function renderPieces(){
-  const el = $('#v-pieces');
-  if (!S.entries.length) { el.innerHTML = `<div class="empty"><b>아직 기록이 없어요</b></div>`; return; }
-  const g = new Map(); S.entries.forEach(x => { const k = x.piece || '(곡 이름 없음)'; if (!g.has(k)) g.set(k, []); g.get(k).push(x); });
-  const arr = [...g.entries()].sort((a,b) => b[1][0].date.localeCompare(a[1][0].date));
-  el.innerHTML = '<div class="pieces">' + arr.map(([name, list]) => {
-    const tot = list.reduce((a,x)=>a+(Number(x.minutes)||0),0);
-    return `<details class="piece"><summary><div class="pi">🎼</div><div><div class="pn">${esc(name)}</div><div class="ps">${list.length}번 연습 · 마지막 ${list[0].date.slice(5).replace('-','.')}</div></div><div class="tot">${fmtMin(tot) || '-'}<small>누적</small></div></summary>
-      <ul>${list.map(x => `<li><button data-id="${esc(x.id)}"><span class="d">${x.date.replaceAll('-','.')}</span><span class="mm">${esc(fmtMin(x.minutes))}${x.memo ? ' · ' + esc(x.memo.split('\n')[0]) : ''}</span></button></li>`).join('')}</ul></details>`;
-  }).join('') + '</div>';
-}
-
 let firstCal = true;
 function render(){
   stats(); renderSync();
   $$('.vtab').forEach(t => t.setAttribute('aria-selected', t.dataset.view === S.view));
-  ['feed','pieces','calendar'].forEach(v => $('#v-' + v).hidden = v !== S.view);
+  ['feed','story','calendar'].forEach(v => $('#v-' + v).hidden = v !== S.view);
   if (S.view === 'feed') renderFeed();
-  if (S.view === 'pieces') renderPieces();
-  if (S.view === 'calendar') { renderCalendar(); if (firstCal) { firstCal = false; requestAnimationFrame(() => { const t = document.querySelector('.day.today'); t && t.scrollIntoView({ block:'center' }); }); } }
+  if (S.view === 'story') renderStory();
+  if (S.view === 'calendar') renderCalendar();
   $('#calIconDay').textContent = new Date().getDate();
 }
 
@@ -702,11 +765,25 @@ $('#cExport').onclick = () => {
 };
 
 /* ---------- 탭·버튼 ---------- */
-$('.vtabs').onclick = e => { const t = e.target.closest('.vtab'); if (!t) return; S.view = t.dataset.view; ls.set('ph:view', S.view); render(); };
+$('.vtabs').onclick = e => { const t = e.target.closest('.vtab'); if (!t) return; S.view = t.dataset.view; S.feedCount = 10; ls.set('ph:view', S.view); render(); };
 $('#fab').onclick = () => openWrite(null);
-$('#v-calendar').onclick = e => { const b = e.target.closest('.day[data-date]'); if (b && !b.disabled) openDay(b.dataset.date); };
-$('#v-feed').onclick = e => { const b = e.target.closest('[data-id]'); if (b) openView(b.dataset.id); };
-$('#v-pieces').onclick = e => { const b = e.target.closest('button[data-id]'); if (b) openView(b.dataset.id); };
+$('#v-calendar').onclick = e => {
+  const nav = e.target.closest('[data-nav]'); if (nav) { if (!nav.disabled) moveMonth(Number(nav.dataset.nav)); return; }
+  if (e.target.closest('[data-today]')) { S.calY = new Date().getFullYear(); S.calM = new Date().getMonth(); renderCalendar(); return; }
+  const b = e.target.closest('.day[data-date]'); if (b && !b.disabled) openDay(b.dataset.date);
+};
+// 달력 좌우로 밀어서 넘기기 (휴대폰)
+let swX = null, swY = null;
+$('#v-calendar').addEventListener('touchstart', e => { swX = e.touches[0].clientX; swY = e.touches[0].clientY; }, { passive:true });
+$('#v-calendar').addEventListener('touchend', e => {
+  if (swX == null) return; const dx = e.changedTouches[0].clientX - swX, dy = e.changedTouches[0].clientY - swY; swX = null;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) moveMonth(dx < 0 ? 1 : -1);
+});
+$('#v-feed').onclick = e => {
+  const more = e.target.closest('.see-more'); if (more) { more.previousElementSibling.classList.remove('clamp'); more.remove(); return; }
+  const o = e.target.closest('[data-open]'); if (o) openView(o.closest('.post').dataset.id);
+};
+$('#v-story').onclick = e => { const b = e.target.closest('[data-id]'); if (b) openView(b.dataset.id); };
 
 /* ---------- 자동 재전송 ---------- */
 window.addEventListener('online', flush);

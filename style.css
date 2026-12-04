@@ -1,4 +1,14 @@
 /* 염지의 피아노 하우스 — 공통 스타일 */
+
+/* 글씨체: 산하엽 (Diphylleia, SIL Open Font License — fonts/OFL.txt)
+   1순위 눈누 CDN, 연결이 안 되면 사이트에 함께 올린 파일 사용 */
+@font-face{
+  font-family:'Sanhayeop';
+  src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_JAMO@1.0/Diphylleia-Regular.woff2') format('woff2'),
+      url('fonts/Diphylleia-Regular.woff') format('woff');
+  font-weight:normal;
+  font-display:swap;
+}
 :root{
   --bg:#fcfaf6;          /* 거의 흰색에 가까운 연한 베이지 */
   --surface:#f4efe7;     /* 박스 배경 (연베이지 그레이) */
@@ -18,7 +28,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Sanhayeop',"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
 img{display:block;max-width:100%}

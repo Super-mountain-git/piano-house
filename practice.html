@@ -122,6 +122,20 @@
   .daylist .ev b{font-size:15px}
   .daylist h4{margin:10px 2px 2px;font-size:13px;color:var(--sub)}
 
+  /* ---------- 저장된 아이폰 캘린더 목록 ---------- */
+  .cal-list{display:flex;flex-direction:column;gap:8px}
+  .cal-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 14px}
+  .cal-row.off .cal-info{opacity:.45}
+  .cal-info{min-width:0;cursor:pointer}
+  .cal-info b{display:block;font-size:15px}
+  .cal-info span{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cal-row .sw{padding:0;border:0}
+  .cal-del{border:0;background:#fbeceb;color:#b3261e;border-radius:10px;padding:8px 10px;font-weight:700;font-size:13px;cursor:pointer}
+  .cal-empty{font-size:13px;color:var(--sub);background:var(--surface);border-radius:12px;padding:14px;text-align:center}
+  .cal-add{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding:14px;border-radius:14px;border:1.5px dashed #d6c8b6}
+  .cal-add input{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 13px;outline:none}
+  .cal-add input:focus{border-color:var(--ink)}
+
   /* ---------- 캡처 → 기록 ---------- */
   .ocr-btn{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px;padding:14px;border-radius:14px;border:1.5px dashed #d6c8b6;background:var(--point-soft);color:#7a4f2c;font-weight:800;font-size:15px;cursor:pointer}
   .ocr-busy{display:flex;align-items:center;gap:12px;justify-content:center;padding:50px 0;color:var(--sub);font-weight:700}
@@ -423,8 +437,13 @@
       <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
       <div class="f"><label class="l">📲 아이폰 일정을 연습일지 달력에 보이기</label>
         <label class="sw"><span>달력에 아이폰 일정 표시</span><input type="checkbox" id="pfShowEvents"><i></i></label>
-        <textarea id="cIcal" rows="3" style="min-height:0;margin-top:10px;font-size:14px" placeholder="아이폰 공개 캘린더 주소 (webcal://p…-caldav.icloud.com/published/…)&#10;여러 개면 한 줄에 하나씩"></textarea>
-        <button class="btn ghost" id="cIcalSave" style="margin-top:8px">일정 주소 저장</button>
+        <div class="l" style="margin:16px 0 8px;font-size:14px;font-weight:700">저장된 캘린더</div>
+        <div id="calList" class="cal-list"></div>
+        <div class="cal-add">
+          <input type="text" id="calName" maxlength="30" placeholder="이름 (예: 레슨, 가족, 회사)">
+          <input type="url" id="calUrl" placeholder="webcal://p…-caldav.icloud.com/published/…">
+          <button class="btn dark" id="calAdd" type="button">＋ 캘린더 추가</button>
+        </div>
         <details class="hint" style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">공개 캘린더 주소 받는 법</summary>
           <ol style="padding-left:18px;margin:8px 0 0">
             <li>아이폰 <b>캘린더 앱</b> → 아래 <b>「캘린더」</b></li>
@@ -666,7 +685,8 @@ function renderCalendar(){
 }
 
 /* ---------- 아이폰 일정 (iCloud 공개 캘린더) ---------- */
-const showEvents = () => ls.get('ph:showEvents') !== 'off' && !!(S.prefs && S.prefs.icalUrls && S.prefs.icalUrls.length);
+const calList = () => ((S.prefs && S.prefs.icalUrls) || []).map(c => typeof c === 'string' ? { name: '', url: c, on: true } : c);
+const showEvents = () => ls.get('ph:showEvents') !== 'off' && calList().some(c => c.on);
 function dayEvents(date){ if (!showEvents()) return []; return (S.events[date.slice(0,7)] || []).filter(e => e.date === date); }
 async function loadEvents(y, m, force){
   const ym = `${y}-${pad(m+1)}`;
@@ -952,7 +972,7 @@ function fillCalSettings(){
   if (box.hidden) return;
   $('#pfPractice').checked = S.prefs.practiceFeed; $('#pfContest').checked = S.prefs.contestFeed;
   $('#pfShowEvents').checked = ls.get('ph:showEvents') !== 'off';
-  $('#cIcal').value = (S.prefs.icalUrls || []).join('\n');
+  renderCalList();
   $('#cSubscribe').href = feedUrl().replace(/^https?:/, 'webcal:');
 }
 async function savePrefs(patch, msg){
@@ -962,13 +982,43 @@ async function savePrefs(patch, msg){
 $('#pfPractice').onchange = e => savePrefs({ practiceFeed: e.target.checked }, e.target.checked ? '아이폰 캘린더에 연습 기록을 보여줄게요' : '아이폰 캘린더에서 연습 기록을 숨길게요');
 $('#pfContest').onchange = e => savePrefs({ contestFeed: e.target.checked }, e.target.checked ? '아이폰 캘린더에 콩쿨 마감일을 보여줄게요' : '아이폰 캘린더에서 콩쿨 마감일을 숨길게요');
 $('#pfShowEvents').onchange = e => { ls.set('ph:showEvents', e.target.checked ? 'on' : 'off'); S.events = {}; if (S.view === 'calendar') renderCalendar(); toast(e.target.checked ? '달력에 아이폰 일정을 보여줄게요' : '달력에서 아이폰 일정을 숨겼어요'); };
-$('#cIcalSave').onclick = async () => {
-  const urls = $('#cIcal').value.split(/\s+/).map(x => x.trim()).filter(Boolean);
-  const bad = urls.filter(u => !/^(webcal|https):\/\/\S+$/i.test(u));
-  if (bad.length) { toast('webcal:// 또는 https:// 로 시작하는 주소를 넣어 주세요', true); return; }
-  await savePrefs({ icalUrls: urls }, urls.length ? '아이폰 일정 주소를 저장했어요' : '아이폰 일정 주소를 지웠어요');
+/* 저장된 아이폰 캘린더 목록 */
+function renderCalList(){
+  const list = calList();
+  $('#calList').innerHTML = list.length ? list.map((c, i) => `<div class="cal-row${c.on ? '' : ' off'}" data-i="${i}">
+      <div class="cal-info" data-rename title="눌러서 이름 바꾸기"><b>${esc(c.name || '캘린더 ' + (i+1))}</b><span>${esc(c.url.replace(/^(webcal|https):\/\//i, ''))}</span></div>
+      <label class="sw" aria-label="이 캘린더 표시"><input type="checkbox" data-toggle ${c.on ? 'checked' : ''}><i></i></label>
+      <button class="cal-del" data-del type="button">삭제</button>
+    </div>`).join('') : '<div class="cal-empty">아직 저장된 캘린더가 없어요. 아래에서 추가해 주세요.</div>';
+}
+async function saveCalList(list, msg){
+  await savePrefs({ icalUrls: list }, msg);
   S.events = {}; if (S.view === 'calendar') renderCalendar();
+}
+$('#calAdd').onclick = async () => {
+  const name = $('#calName').value.trim(), url = $('#calUrl').value.trim();
+  if (!/^(webcal|https):\/\/\S+$/i.test(url)) { toast('webcal:// 또는 https:// 로 시작하는 주소를 넣어 주세요', true); return; }
+  const key = u => u.replace(/^webcal:/i, 'https:').toLowerCase();
+  if (calList().some(c => key(c.url) === key(url))) { toast('이미 저장된 캘린더예요', true); return; }
+  if (calList().length >= 10) { toast('캘린더는 10개까지 저장할 수 있어요', true); return; }
+  await saveCalList([...calList(), { name: name || `캘린더 ${calList().length + 1}`, url, on: true }], `「${name || '새 캘린더'}」를 저장했어요`);
+  if (calList().some(c => key(c.url) === key(url))) { $('#calName').value = ''; $('#calUrl').value = ''; }
 };
+$('#calList').addEventListener('change', e => {
+  if (!e.target.matches('[data-toggle]')) return;
+  const i = +e.target.closest('.cal-row').dataset.i; const list = calList(); list[i] = { ...list[i], on: e.target.checked };
+  saveCalList(list, e.target.checked ? `「${list[i].name}」 일정을 보여줄게요` : `「${list[i].name}」 일정을 숨길게요`);
+});
+$('#calList').addEventListener('click', e => {
+  const row = e.target.closest('.cal-row'); if (!row) return; const i = +row.dataset.i; const list = calList();
+  if (e.target.closest('[data-del]')) {
+    if (!confirm(`「${list[i].name || '이 캘린더'}」를 목록에서 지울까요?\n(아이폰 캘린더 자체는 그대로예요)`)) return;
+    list.splice(i, 1); saveCalList(list, '캘린더를 목록에서 지웠어요');
+  } else if (e.target.closest('[data-rename]')) {
+    const n = prompt('캘린더 이름', list[i].name || ''); if (n == null || !n.trim()) return;
+    list[i] = { ...list[i], name: n.trim().slice(0, 30) }; saveCalList(list, '이름을 바꿨어요');
+  }
+});
 $('#cCopyFeed').onclick = async () => {
   const u = feedUrl(); if (!u) return;
   try { await navigator.clipboard.writeText(u); toast('구독 주소를 복사했어요'); } catch { prompt('이 주소를 복사하세요', u); }

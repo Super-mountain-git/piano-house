@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#191715">
+  <!-- eighth note -->
+  <path d="M15 6.5v14.2a4.2 3.3 -20 1 0 2.4 3V12.2c3 .7 5.2 2.6 5.6 6 1.6-5.2-1.6-8.6-5.6-10.5L15 6.5z"/>
+  <circle cx="29" cy="9" r="1.1"/>
+  <!-- raised lid -->
+  <path d="M27.5 29.5 47.8 8.2c.6-.6 1.6-.5 2 .2l3.6 6.2c.3.5.2 1.2-.2 1.6L39 29.5z"/>
+  <!-- lid prop -->
+  <path d="M41.6 15.2l1.2-.5 4.6 14.8h-1.5z"/>
+  <!-- case -->
+  <path d="M14 30.5h40.5c1.4 0 2.5 1.1 2.5 2.5v6.5c0 1.4-1.1 2.5-2.5 2.5H44v-4.5H14z"/>
+  <!-- music desk -->
+  <path d="M22 23.5h11.5l-3 6H19z"/>
+  <!-- keyboard -->
+  <path d="M10.5 38.5h33v6.5h-33z" fill="#191715"/>
+  <path d="M11.8 39.8h30.4v4H11.8z" fill="#fcfaf6"/>
+  <g fill="#191715">
+    <rect x="13.6" y="39.8" width=".9" height="2.6"/><rect x="15.6" y="39.8" width=".9" height="2.6"/>
+    <rect x="18.8" y="39.8" width=".9" height="2.6"/><rect x="20.8" y="39.8" width=".9" height="2.6"/><rect x="22.8" y="39.8" width=".9" height="2.6"/>
+    <rect x="26" y="39.8" width=".9" height="2.6"/><rect x="28" y="39.8" width=".9" height="2.6"/>
+    <rect x="31.2" y="39.8" width=".9" height="2.6"/><rect x="33.2" y="39.8" width=".9" height="2.6"/><rect x="35.2" y="39.8" width=".9" height="2.6"/>
+    <rect x="38.4" y="39.8" width=".9" height="2.6"/><rect x="40.4" y="39.8" width=".9" height="2.6"/>
+  </g>
+  <!-- legs & pedal lyre -->
+  <path d="M13 45h3.4l-.6 12.5c0 .6-.5 1-1.1 1h0c-.6 0-1.1-.4-1.1-1z"/>
+  <path d="M48.6 42h3.4l-.6 15.5c0 .6-.5 1-1.1 1h0c-.6 0-1.1-.4-1.1-1z"/>
+  <path d="M28.6 45h2.2l.3 10.2h1.8v1.6h-6.4v-1.6h1.8z"/>
+</svg>

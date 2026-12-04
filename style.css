@@ -1,0 +1,114 @@
+/* 염지의 피아노 하우스 — 공통 스타일 */
+:root{
+  --bg:#fcfaf6;          /* 거의 흰색에 가까운 연한 베이지 */
+  --surface:#f4efe7;     /* 박스 배경 (연베이지 그레이) */
+  --surface-2:#ece5da;
+  --ink:#191715;
+  --ink-2:#3b3632;
+  --sub:#8d857c;
+  --line:#ebe4d9;
+  --point:#a46f45;       /* 포인트 컬러 (따뜻한 브라운) */
+  --point-soft:#f3e7da;
+  --point-light:#e2bd93; /* 검정 띠 위 강조색 */
+  --new:#e04a3f;
+  --ok:#3c8a5a;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(60,40,20,.08);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+
+/* ---------- 상단 내비 ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(252,250,246,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
+.nav-in{max-width:1240px;margin:0 auto;height:72px;padding:0 24px;display:flex;align-items:center;gap:40px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.04em;white-space:nowrap}
+.brand img{width:38px;height:38px}
+.nav-links{display:flex;gap:34px;font-size:17px;font-weight:600;color:var(--sub)}
+.nav-links a{padding:6px 0;transition:color .15s}
+.nav-links a:hover,.nav-links a.on{color:var(--ink)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.nav-search{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:12px;padding:0 16px;height:46px;width:300px;color:var(--sub)}
+.nav-search input{border:0;background:none;outline:none;font:inherit;font-size:15px;width:100%;color:var(--ink)}
+.btn-journal{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;white-space:nowrap}
+.btn-journal:hover{background:#000}
+
+/* ---------- 검정 흐르는 띠 ---------- */
+.ticker{background:#111;color:#fff;overflow:hidden;white-space:nowrap;height:52px;display:flex;align-items:center}
+.ticker-track{display:inline-flex;gap:90px;padding-left:90px;animation:tick 38s linear infinite;font-weight:700;font-size:15px}
+.ticker b{color:var(--point-light);font-weight:700}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+/* ---------- 공통 레이아웃 ---------- */
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.section{margin-top:84px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:16px}
+.section-title{font-size:26px;font-weight:800;letter-spacing:-.04em;margin:0;display:flex;align-items:center;gap:6px}
+.section-title .chev{font-size:22px;font-weight:500}
+.arrows{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.arrows button{width:48px;height:44px;border:0;background:#fff;cursor:pointer;font-size:18px;color:var(--ink-2)}
+.arrows button+button{border-left:1px solid var(--line)}
+.arrows button:disabled{color:#cfc8bf;cursor:default}
+
+.chip{appearance:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sub);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.badge-new{font-size:11px;font-weight:800;color:#fff;background:var(--new);padding:2px 6px;border-radius:5px;letter-spacing:0}
+.tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--surface);color:var(--sub)}
+.tag.point{background:var(--point-soft);color:var(--point)}
+
+/* 토스트 */
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:14px 20px;border-radius:14px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:200;box-shadow:var(--shadow);max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{background:#b3261e}
+
+footer.site{margin-top:110px;background:var(--surface);padding:44px 0 60px;color:var(--sub);font-size:13px;line-height:1.8}
+footer.site a{text-decoration:underline}
+footer.site .brand{color:var(--ink);font-size:17px;margin-bottom:10px}
+footer.site .brand img{width:28px;height:28px}
+
+@media (max-width:900px){
+  .nav-links,.nav-search{display:none}
+  .nav-in{height:62px;gap:14px;padding:0 16px}
+  .brand{font-size:18px}.brand img{width:32px;height:32px}
+  .btn-journal{height:40px;padding:0 14px;font-size:14px}
+  .wrap{padding:0 16px}
+  .section{margin-top:60px}
+  .section-title{font-size:22px}
+  .ticker{height:44px}.ticker-track{font-size:13px;gap:60px}
+}
+
+/* =========================================================
+   📱 아이폰 16 (393 × 852) 맞춤 — 휴대폰 화면에서만 적용, PC는 그대로
+   ========================================================= */
+.tabbar{display:none}
+@media (max-width:700px){
+  html{-webkit-text-size-adjust:100%}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom));overscroll-behavior-y:none}
+  a,button,label,input,select,textarea{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  /* 다이내믹 아일랜드·상태바 영역 */
+  .nav{padding-top:env(safe-area-inset-top)}
+  .nav-in{height:56px;padding:0 max(16px, env(safe-area-inset-left)) 0 max(16px, env(safe-area-inset-left))}
+  .brand{font-size:18px;gap:8px}.brand img{width:30px;height:30px}
+  .nav-right .btn-journal{display:none}
+  .wrap{padding-left:max(16px, env(safe-area-inset-left));padding-right:max(16px, env(safe-area-inset-right))}
+  .ticker{height:40px}.ticker-track{font-size:13px;gap:48px;padding-left:48px}
+  .chip{padding:10px 14px;font-size:14px}
+  .section-title{font-size:21px}
+  .arrows{display:none}
+  footer.site{margin-top:70px;padding:32px 0 28px}
+  .toast{bottom:calc(80px + env(safe-area-inset-bottom));width:calc(100% - 32px);font-size:14px}
+
+  /* 하단 탭 바 (앱처럼) */
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:80;
+    background:rgba(252,250,246,.94);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
+    border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#aaa197;padding:4px 0}
+  .tabbar a svg{width:25px;height:25px}
+  .tabbar a.on{color:var(--ink)}
+}
+@media (max-width:420px){ .fab-l{display:none} }

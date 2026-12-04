@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>연습일지 · 염지의 피아노 하우스</title>
+<link rel="icon" href="logo.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#fcfaf6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="피아노 하우스">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ---------- 상단 ---------- */
+  .j-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:56px}
+  .j-title{font-size:44px;line-height:1.25;font-weight:800;letter-spacing:-.05em;margin:0}
+  .j-title small{display:block;font-size:17px;font-weight:600;color:var(--sub);letter-spacing:-.02em;margin-top:8px}
+  .sync{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:10px 14px;border-radius:12px;background:var(--surface);color:var(--ink-2);cursor:pointer;border:0}
+  .sync .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+  .sync.pending .dot{background:#e19a2b;animation:blink 1s infinite}
+  .sync.off .dot{background:#bbb}
+  .sync.err .dot{background:var(--new)}
+  @keyframes blink{50%{opacity:.3}}
+  .icon-btn{width:44px;height:44px;border-radius:12px;border:0;background:var(--surface);cursor:pointer;font-size:19px;display:inline-flex;align-items:center;justify-content:center}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+  .stat{background:var(--surface);border-radius:var(--radius);padding:20px 22px}
+  .stat .k{font-size:14px;color:var(--sub);font-weight:600}
+  .stat .v{font-size:28px;font-weight:800;letter-spacing:-.04em;margin-top:6px}
+  .stat .v small{font-size:16px;font-weight:700;margin-left:2px}
+
+  .banner{margin-top:22px;border-radius:var(--radius);padding:16px 20px;background:var(--point-soft);color:#6b4527;font-size:15px;line-height:1.6;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .banner button{border:0;background:var(--ink);color:#fff;font-weight:700;border-radius:10px;padding:10px 14px;cursor:pointer}
+
+  /* ---------- 탭 (인스타 스토리 보관함 스타일) ---------- */
+  .vtabs{position:sticky;top:72px;z-index:20;background:var(--bg);display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);margin-top:34px}
+  .vtab{appearance:none;border:0;background:none;cursor:pointer;height:64px;display:flex;align-items:center;justify-content:center;gap:8px;color:#b4aca2;position:relative;font-size:15px;font-weight:700}
+  .vtab svg{width:28px;height:28px}
+  .vtab[aria-selected=true]{color:var(--ink)}
+  .vtab[aria-selected=true]::after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:3px;border-radius:3px;background:var(--ink)}
+  .vtab .lbl{display:inline}
+
+  /* ---------- 달력 ---------- */
+  .months{max-width:620px;margin:0 auto;padding:10px 0 40px}
+  .month h3{text-align:center;font-size:24px;font-weight:800;letter-spacing:-.03em;margin:46px 0 22px}
+  .wk,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px 8px}
+  .wk span{text-align:center;font-weight:700;font-size:15px;color:var(--ink-2);padding-bottom:12px}
+  .day{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;color:#c8c0b6;border:0;background:none;padding:0;cursor:pointer;position:relative;overflow:hidden;background-size:cover;background-position:center}
+  .day.future{color:#e2dbd1;cursor:default}
+  .day.today{box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+  .day.has{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+  .day.has.nophoto{text-shadow:none}
+  .day .n{position:relative;z-index:1}
+  .day .cnt{position:absolute;bottom:9%;right:14%;z-index:1;font-size:10px;font-weight:800;background:#fff;color:var(--ink);border-radius:8px;padding:0 4px;text-shadow:none}
+  .day.has::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.12)}
+  .day.has.nophoto::before{display:none}
+
+  /* ---------- 모아보기 그리드 ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:900px;margin:18px auto 0}
+  .tile{position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer;border:0;padding:0;background:var(--surface);text-align:left;border-radius:6px}
+  .tile img{width:100%;height:100%;object-fit:cover}
+  .tile .txt{position:absolute;inset:0;padding:clamp(66px,32%,104px) 10% 22%;display:flex;flex-direction:column;gap:8px}
+  .tile .txt .p{font-size:clamp(14px,2.1vw,20px);font-weight:800;letter-spacing:-.03em;line-height:1.3;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .tile .txt .m{font-size:clamp(11px,1.5vw,14px);color:var(--ink-2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+  .tile .dbadge{position:absolute;top:10px;left:10px;z-index:2;background:rgba(25,23,21,.88);color:#fff;border-radius:12px;padding:6px 10px;text-align:center;line-height:1.1}
+  .tile .dbadge b{display:block;font-size:clamp(18px,2.6vw,26px);font-weight:800}
+  .tile .dbadge span{font-size:clamp(11px,1.4vw,14px);font-weight:700}
+  .tile .min{position:absolute;left:10px;bottom:10px;z-index:2;font-weight:800;font-size:clamp(13px,1.8vw,18px);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .tile.text .min{color:var(--ink);text-shadow:none}
+  .tile .pend{position:absolute;right:8px;bottom:8px;z-index:2;font-size:11px;font-weight:800;background:#e19a2b;color:#fff;border-radius:6px;padding:2px 6px}
+  .tile.photo::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.45))}
+
+  /* ---------- 곡별 ---------- */
+  .pieces{max-width:820px;margin:22px auto 0;display:flex;flex-direction:column;gap:10px}
+  .piece{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .piece summary{list-style:none;cursor:pointer;padding:20px 22px;display:flex;align-items:center;gap:14px}
+  .piece summary::-webkit-details-marker{display:none}
+  .piece .pi{width:46px;height:46px;border-radius:12px;background:var(--point-soft);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+  .piece .pn{font-size:18px;font-weight:800;letter-spacing:-.03em}
+  .piece .ps{font-size:13px;color:var(--sub);margin-top:3px}
+  .piece .tot{margin-left:auto;text-align:right;font-weight:800;font-size:18px;white-space:nowrap}
+  .piece .tot small{display:block;font-size:12px;color:var(--sub);font-weight:600}
+  .piece ul{list-style:none;margin:0;padding:0 10px 10px}
+  .piece li button{width:100%;border:0;background:none;text-align:left;padding:12px;border-radius:10px;cursor:pointer;display:flex;gap:12px;align-items:baseline}
+  .piece li button:hover{background:var(--surface)}
+  .piece li .d{font-weight:700;width:96px;flex:none}
+  .piece li .mm{color:var(--sub);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  .empty{text-align:center;color:var(--sub);padding:80px 0;line-height:1.8;font-size:15px}
+  .empty b{color:var(--ink);font-size:18px}
+
+  /* ---------- 쓰기 버튼 ---------- */
+  .fab{position:fixed;right:28px;bottom:28px;z-index:60;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:17px 24px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 12px 30px rgba(25,23,21,.28)}
+  .fab:hover{background:#000}
+
+  /* ---------- 모달 ---------- */
+  .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(25,23,21,.45);padding:20px}
+  .sheet{background:var(--bg);width:100%;max-width:560px;max-height:calc(100vh - 40px);overflow:auto;border-radius:22px;box-shadow:var(--shadow);position:relative}
+  .sheet-h{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;gap:10px;padding:20px 22px 12px;z-index:2}
+  .sheet-h h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.03em}
+  .sheet-h .x{margin-left:auto;width:38px;height:38px;border-radius:50%;border:0;background:var(--surface);cursor:pointer;font-size:18px}
+  .sheet-b{padding:6px 22px 24px}
+
+  .f{margin-top:18px}
+  .f label.l{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+  .f input[type=text],.f input[type=date],.f input[type=number],.f input[type=password],.f input[type=url],.f textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 14px;outline:none;color:var(--ink)}
+  .f textarea{min-height:150px;resize:vertical;line-height:1.6}
+  .f input:focus,.f textarea:focus{border-color:var(--ink)}
+  .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .rating{display:flex;gap:6px}
+  .rating button{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer;filter:grayscale(1);opacity:.45}
+  .rating button.on{filter:none;opacity:1;border-color:var(--point);background:var(--point-soft)}
+  .photo-pick{display:flex;align-items:center;gap:12px}
+  .photo-pick .ph{width:84px;height:84px;border-radius:12px;background:var(--surface) center/cover;flex:none;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:26px}
+  .btn{border:0;border-radius:12px;font-weight:700;cursor:pointer;padding:12px 16px;font-size:15px}
+  .btn.dark{background:var(--ink);color:#fff}
+  .btn.ghost{background:var(--surface);color:var(--ink)}
+  .btn.danger{background:#fbeceb;color:#b3261e}
+  .btn.full{width:100%;padding:17px;font-size:17px;margin-top:24px}
+  .btn:disabled{opacity:.5;cursor:default}
+  .hint{font-size:13px;color:var(--sub);margin-top:8px;line-height:1.6}
+
+  /* 보기 */
+  .v-date{font-size:14px;font-weight:700;color:var(--sub)}
+  .v-piece{font-size:26px;font-weight:800;letter-spacing:-.04em;margin:6px 0 12px;line-height:1.3}
+  .v-meta{display:flex;gap:8px;flex-wrap:wrap}
+  .v-photo{margin-top:18px;border-radius:16px;overflow:hidden;background:var(--surface)}
+  .v-photo img{width:100%;max-height:70vh;object-fit:contain;background:#111}
+  .v-memo{margin-top:18px;font-size:16px;line-height:1.8;white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+  .v-status{margin-top:14px;font-size:13px;font-weight:600}
+  .v-actions{display:flex;gap:8px;margin-top:20px}
+  .v-nav{display:flex;justify-content:space-between;margin-top:14px}
+  .daylist{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+  .daylist button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px;text-align:left;cursor:pointer;display:flex;gap:12px;align-items:center}
+  .daylist .th{width:56px;height:56px;border-radius:10px;background:var(--surface) center/cover;flex:none}
+  .daylist b{display:block;font-size:16px}
+  .daylist span{font-size:13px;color:var(--sub)}
+
+  @media (max-width:900px){
+    .vtabs{top:62px}
+    .j-title{font-size:32px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat{padding:16px}.stat .v{font-size:23px}
+    .vtab .lbl{display:none}
+    .day{font-size:17px}
+    .wk,.days{gap:8px 5px}
+    .fab{right:16px;bottom:18px;padding:15px 20px}
+    .modal{padding:0;align-items:flex-end}
+    .sheet{max-width:none;border-radius:22px 22px 0 0;max-height:94vh}
+  }
+  /* 📱 아이폰 16 */
+  @media (max-width:700px){
+    .j-head{margin-top:24px;gap:14px}
+    .j-title{font-size:30px}.j-title small{font-size:15px;margin-top:6px}
+    .sync{width:100%;justify-content:center;padding:12px}
+    .stats{gap:8px;margin-top:16px}.stat{padding:14px 16px;border-radius:14px}.stat .k{font-size:13px}.stat .v{font-size:22px;margin-top:4px}
+    .banner{font-size:14px;padding:14px 16px}.banner button{width:100%;padding:13px}
+    .vtabs{top:calc(56px + env(safe-area-inset-top));margin-top:22px}
+    .vtab{height:54px}.vtab svg{width:26px;height:26px}
+    .month h3{font-size:20px;margin:34px 0 16px}
+    .wk span{font-size:13px;padding-bottom:8px}
+    .day{font-size:16px}
+    .grid{gap:3px;margin-top:10px}.tile{border-radius:4px}
+    .tile .dbadge{top:7px;left:7px;padding:5px 8px;border-radius:10px}
+    .tile .min{left:8px;bottom:8px}
+    .pieces{margin-top:14px}.piece summary{padding:16px}.piece .pn{font-size:16px}.piece .tot{font-size:15px}
+    .piece li .d{width:84px;font-size:14px}
+    .fab{right:16px;bottom:calc(74px + env(safe-area-inset-bottom));padding:14px 18px;font-size:15px}
+    .modal{padding:0}
+    .sheet{max-height:92dvh;border-radius:20px 20px 0 0}
+    .sheet::before{content:"";display:block;width:38px;height:5px;border-radius:3px;background:#d9d1c6;margin:8px auto 0;position:sticky;top:0}
+    .sheet-h{padding:12px 18px 10px}
+    .sheet-b{padding:4px 18px calc(22px + env(safe-area-inset-bottom))}
+    .f{margin-top:16px}
+    .f input[type=date]{min-height:50px;-webkit-appearance:none;appearance:none}
+    .rating{justify-content:space-between}.rating button{width:calc((100% - 24px)/5);height:50px}
+    .btn.full{padding:16px;margin-top:20px}
+    .v-piece{font-size:23px}
+    .v-memo{font-size:16px;padding:16px}
+    .v-actions .btn,.v-nav .btn{flex:1}
+    .v-nav{gap:8px}
+    .empty{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="./"><img src="logo.svg" alt="">염지의 피아노 하우스</a>
+  <div class="nav-links">
+    <a href="./#contests">콩쿨정보</a>
+    <a href="./#jobs">구인정보</a>
+    <a href="practice.html" class="on">연습일지</a>
+  </div>
+  <div class="nav-right">
+    <button class="icon-btn" id="openSettings" title="연결 설정" aria-label="연결 설정">⚙️</button>
+  </div>
+</div></nav>
+
+<main class="wrap">
+  <div class="j-head">
+    <h1 class="j-title">연습일지<small>한 마디씩 쌓이는 나의 연습 기록</small></h1>
+    <button class="sync off" id="sync" title="동기화 상태"><span class="dot"></span><span id="syncText">확인 중…</span></button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">이번 달 연습한 날</div><div class="v" id="sDays">0<small>일</small></div></div>
+    <div class="stat"><div class="k">이번 달 연습 시간</div><div class="v" id="sTime">0<small>분</small></div></div>
+    <div class="stat"><div class="k">연속 연습</div><div class="v" id="sStreak">0<small>일</small></div></div>
+    <div class="stat"><div class="k">전체 기록</div><div class="v" id="sAll">0<small>개</small></div></div>
+  </div>
+
+  <div class="banner" id="setupBanner" hidden>
+    <span id="setupText"></span>
+    <button id="setupBtn">연결하기</button>
+  </div>
+
+  <div class="vtabs" role="tablist">
+    <button class="vtab" role="tab" data-view="feed" aria-label="모아보기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="3.2 2.6"><circle cx="12" cy="12" r="9"/></svg><span class="lbl">모아보기</span>
+    </button>
+    <button class="vtab" role="tab" data-view="pieces" aria-label="곡별">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="lbl">곡별</span>
+    </button>
+    <button class="vtab" role="tab" data-view="calendar" aria-label="달력">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 9h18"/><text x="12" y="18.3" text-anchor="middle" font-size="8.5" font-weight="800" fill="currentColor" stroke="none" font-family="Pretendard Variable, sans-serif" id="calIconDay">5</text></svg><span class="lbl">달력</span>
+    </button>
+  </div>
+
+  <section id="v-feed"></section>
+  <section id="v-pieces" hidden></section>
+  <section id="v-calendar" hidden></section>
+</main>
+
+<button class="fab" id="fab">＋ <span class="fab-l">오늘 연습 </span>기록하기</button>
+
+<!-- 쓰기 -->
+<div class="modal" id="mWrite" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+    <div class="sheet-h"><h2 id="wTitle">연습 기록하기</h2><button class="x" data-close>✕</button></div>
+    <form class="sheet-b" id="wForm" autocomplete="off">
+      <div class="f"><label class="l" for="wDate">날짜</label><input type="date" id="wDate" required></div>
+      <div class="f"><label class="l" for="wPiece">연습한 곡</label>
+        <input type="text" id="wPiece" list="pieceList" placeholder="예: 쇼팽 에튀드, 하농 1~10번, 스케일" required maxlength="200">
+        <datalist id="pieceList"></datalist>
+      </div>
+      <div class="f"><label class="l" for="wMin">연습 시간 (분)</label>
+        <input type="number" id="wMin" min="0" max="1440" inputmode="numeric" placeholder="예: 45">
+        <div class="quick" id="minQuick">
+          <button type="button" class="chip" data-m="15">15분</button><button type="button" class="chip" data-m="30">30분</button>
+          <button type="button" class="chip" data-m="45">45분</button><button type="button" class="chip" data-m="60">1시간</button>
+          <button type="button" class="chip" data-m="90">1시간 30분</button><button type="button" class="chip" data-m="120">2시간</button>
+        </div>
+      </div>
+      <div class="f"><label class="l">오늘 연습 만족도</label>
+        <div class="rating" id="wRate"><button type="button" data-r="1">🎵</button><button type="button" data-r="2">🎵</button><button type="button" data-r="3">🎵</button><button type="button" data-r="4">🎵</button><button type="button" data-r="5">🎵</button></div>
+      </div>
+      <div class="f"><label class="l" for="wMemo">연습 내용 · 메모</label>
+        <textarea id="wMemo" maxlength="20000" placeholder="오늘 연습한 부분, 잘 된 점, 어려웠던 점, 다음에 할 것…"></textarea>
+      </div>
+      <div class="f"><label class="l">사진 (선택)</label>
+        <div class="photo-pick">
+          <div class="ph" id="wPh">📷</div>
+          <div>
+            <label class="btn ghost" style="display:inline-block">사진 고르기<input type="file" id="wFile" accept="image/*" hidden></label>
+            <button type="button" class="btn ghost" id="wPhDel" hidden>사진 빼기</button>
+            <div class="hint">악보 메모, 연습 장면 등. 구글 드라이브에 함께 저장돼요.</div>
+          </div>
+        </div>
+      </div>
+      <button class="btn dark full" id="wSave" type="submit">저장하기</button>
+      <div class="hint" style="text-align:center">쓰는 중인 내용은 자동으로 임시 저장돼요.</div>
+    </form>
+  </div>
+</div>
+
+<!-- 하루 목록 -->
+<div class="modal" id="mDay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-h"><h2 id="dTitle"></h2><button class="x" data-close>✕</button></div>
+    <div class="sheet-b"><div class="daylist" id="dList"></div>
+      <button class="btn ghost full" id="dAdd">＋ 이 날 기록 추가하기</button></div>
+  </div>
+</div>
+
+<!-- 전체 보기 -->
+<div class="modal" id="mView" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-h"><div class="v-date" id="vDate"></div><button class="x" data-close>✕</button></div>
+    <div class="sheet-b">
+      <div class="v-piece" id="vPiece"></div>
+      <div class="v-meta" id="vMeta"></div>
+      <div class="v-photo" id="vPhoto" hidden><img alt="연습 사진" id="vImg"></div>
+      <div class="v-memo" id="vMemo"></div>
+      <div class="v-status" id="vStatus"></div>
+      <div class="v-actions"><button class="btn ghost" id="vEdit">수정</button><button class="btn danger" id="vDel">삭제</button></div>
+      <div class="v-nav"><button class="btn ghost" id="vPrev">← 이전 기록</button><button class="btn ghost" id="vNext">다음 기록 →</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- 연결 설정 -->
+<div class="modal" id="mSet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-h"><h2>구글 시트 연결</h2><button class="x" data-close>✕</button></div>
+    <div class="sheet-b">
+      <div class="f"><label class="l" for="cUrl">Apps Script 웹 앱 주소</label><input type="url" id="cUrl" placeholder="https://script.google.com/macros/s/…/exec"></div>
+      <div class="f"><label class="l" for="cPin">PIN (6자리)</label><input type="password" id="cPin" inputmode="numeric" placeholder="setup 실행 때 나온 숫자"></div>
+      <button class="btn dark full" id="cTest">연결 확인하고 저장</button>
+      <div class="hint" id="cResult"></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+      <div class="f"><label class="l">기록 보관</label>
+        <div class="hint" id="cPending"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn ghost" id="cRetry">지금 다시 보내기</button>
+          <button class="btn ghost" id="cExport">전체 기록 파일로 받기 (CSV)</button>
+          <a class="btn ghost" id="cSheet" target="_blank" rel="noopener" hidden>구글 시트 열기</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<nav class="tabbar" aria-label="하단 메뉴">
+  <a href="./" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</a>
+  <a href="./#contests" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>콩쿨</a>
+  <a href="./#jobs" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>구인</a>
+  <a href="practice.html" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6M9 10.5h4"/></svg>연습일지</a>
+</nav>
+
+
+<script src="config.js"></script>
+<script>
+/* =========================================================
+   저장 원칙
+   1. '저장하기'를 누르면 먼저 이 기기(IndexedDB)의 보낼함에 저장 → 절대 바로 사라지지 않음
+   2. 그다음 구글 시트로 전송. 시트가 '저장 확인'을 돌려줘야만 보낼함에서 뺌
+   3. 전송 실패(인터넷 끊김 등)하면 보낼함에 남아 있고, 30초마다 + 다시 접속할 때마다 자동 재전송
+   4. 같은 기록이 두 번 가도 시트에서 한 번만 저장됨 (id + version)
+   5. 수정·삭제도 시트에 새 행으로 추가될 뿐, 예전 기록은 시트에 그대로 남음
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const todayStr = () => ymd(new Date());
+const WD = ['일','월','화','수','목','금','토'];
+const fmtDateLong = s => { const [y,m,d] = s.split('-').map(Number); const dt = new Date(y,m-1,d); return `${y}년 ${m}월 ${d}일 ${WD[dt.getDay()]}요일`; };
+const fmtMin = m => { m = Number(m)||0; if (!m) return ''; const h = Math.floor(m/60), r = m%60; return h ? (r ? `${h}시간 ${r}분` : `${h}시간`) : `${r}분`; };
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,10));
+const ls = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} }, del(k){ try { localStorage.removeItem(k); } catch {} } };
+
+function toast(msg, err){ const t = $('#toast'); t.textContent = msg; t.className = 'toast show' + (err?' err':''); clearTimeout(toast.t); toast.t = setTimeout(() => t.className = 'toast', err ? 5000 : 2600); }
+
+/* ---------- 이 기기 저장소 (IndexedDB) ---------- */
+const DB = {
+  db: null,
+  open(){
+    return this.db || (this.db = new Promise((res, rej) => {
+      const r = indexedDB.open('pianohouse', 1);
+      r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('outbox', { keyPath:'key' }); d.createObjectStore('kv'); };
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    }));
+  },
+  async tx(store, mode, fn){
+    const d = await this.open();
+    return new Promise((res, rej) => {
+      const t = d.transaction(store, mode); const s = t.objectStore(store); let out;
+      Promise.resolve(fn(s)).then(v => out = v);
+      t.oncomplete = () => res(out); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('저장 중단'));
+    });
+  },
+  req: r => new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }),
+  putOutbox(e){ return this.tx('outbox','readwrite', s => s.put(e)); },
+  delOutbox(key){ return this.tx('outbox','readwrite', s => s.delete(key)); },
+  async allOutbox(){ return this.tx('outbox','readonly', s => this.req(s.getAll())); },
+  setKV(k,v){ return this.tx('kv','readwrite', s => s.put(v,k)); },
+  async getKV(k){ return this.tx('kv','readonly', s => this.req(s.get(k))); }
+};
+
+/* ---------- 상태 ---------- */
+const S = { server: [], outbox: [], entries: [], view: ls.get('ph:view') || 'calendar', flushing: false, lastSync: null, error: null, sheetUrl: ls.get('ph:sheetUrl') || '' };
+const cfg = () => ({ url: (ls.get('ph:url') || (window.PH_CONFIG && PH_CONFIG.APPS_SCRIPT_URL) || '').trim(), pin: (ls.get('ph:pin') || '').trim() });
+
+function merge(){
+  const map = new Map();
+  const add = (x, pending) => { const cur = map.get(x.id); if (!cur || Number(x.version) >= Number(cur.version)) map.set(x.id, { ...x, pending }); };
+  S.server.forEach(x => add(x, false));
+  S.outbox.forEach(x => add(x, true));
+  S.entries = [...map.values()].filter(x => !x.deleted)
+    .sort((a,b) => b.date.localeCompare(a.date) || Number(b.created||b.version) - Number(a.created||a.version));
+}
+
+/* ---------- 서버 통신 ---------- */
+async function api(action, extra = {}){
+  const { url, pin } = cfg();
+  if (!url) throw Object.assign(new Error('연결 주소가 없어요'), { code:'NOURL' });
+  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 60000);
+  try {
+    const r = await fetch(url, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify({ action, pin, ...extra }), signal: ctl.signal, redirect:'follow' });
+    const text = await r.text();
+    let j; try { j = JSON.parse(text); } catch { throw new Error('서버 응답을 읽을 수 없어요 (주소·배포 설정 확인)'); }
+    if (!j.ok) throw Object.assign(new Error(j.error || '서버 오류'), { code: j.code || 'SERVER' });
+    return j;
+  } finally { clearTimeout(tm); }
+}
+
+async function flush(){
+  if (S.flushing) return; const { url, pin } = cfg();
+  if (!url || !pin) { renderSync(); return; }
+  S.flushing = true; renderSync();
+  try {
+    const items = (await DB.allOutbox()).sort((a,b) => Number(a.version) - Number(b.version));
+    for (const it of items) {
+      const { key, pending, ...entry } = it;
+      const res = await api('save', { entry });
+      // 시트 저장 확인됨 → 화면용 캐시에 반영 후 보낼함에서 제거
+      const saved = { ...entry, photoId: res.photoId || entry.photoId || '' }; delete saved.photoData;
+      S.server = S.server.filter(x => !(x.id === saved.id && Number(x.version) <= Number(saved.version))).concat(saved);
+      await DB.setKV('server', S.server);
+      await DB.delOutbox(key);
+      S.outbox = S.outbox.filter(x => x.key !== key);
+      merge(); render();
+    }
+    S.error = null;
+    await pull();
+  } catch (e) {
+    S.error = e;
+    if (e.code === 'AUTH') toast('PIN이 맞지 않아요. ⚙️ 연결 설정에서 확인해 주세요', true);
+  } finally {
+    S.flushing = false; renderSync();
+  }
+}
+
+async function pull(){
+  const j = await api('list');
+  S.server = (j.entries || []).map(x => ({ ...x, version: Number(x.version) }));
+  S.lastSync = new Date();
+  await DB.setKV('server', S.server); await DB.setKV('lastSync', S.lastSync.toISOString());
+  merge(); render();
+}
+
+/* ---------- 저장 ---------- */
+async function saveEntry(fields, base){
+  const now = Date.now();
+  const entry = {
+    id: base?.id || uid(), version: now, created: base?.created || now,
+    date: fields.date, piece: fields.piece, minutes: Number(fields.minutes)||0, rating: Number(fields.rating)||0,
+    memo: fields.memo || '', photoId: fields.photoData ? '' : (fields.keepPhoto ? (base?.photoId || '') : ''),
+    photoData: fields.photoData || (fields.keepPhoto ? (base?.photoData || undefined) : undefined),
+    deleted: !!fields.deleted, device: navigator.userAgent.includes('iPad') ? 'iPad' : /iPhone/.test(navigator.userAgent) ? 'iPhone' : /Mac/.test(navigator.userAgent) ? 'Mac' : 'web'
+  };
+  if (!entry.photoData) delete entry.photoData;
+  entry.key = `${entry.id}:${entry.version}`;
+  // 1) 이 기기에 먼저 확실히 저장 (여기서 실패하면 저장 안 된 것으로 안내)
+  await DB.putOutbox(entry);
+  S.outbox.push(entry); merge(); render();
+  // 2) 시트로 전송
+  flush();
+  return entry;
+}
+
+/* ---------- 화면 ---------- */
+function renderSync(){
+  const el = $('#sync'), t = $('#syncText'); const { url, pin } = cfg();
+  const n = S.outbox.length;
+  el.className = 'sync';
+  if (!url || !pin) { el.classList.add('off'); t.textContent = n ? `이 기기에 ${n}건 보관 중 · 시트 미연결` : '구글 시트 미연결'; }
+  else if (S.flushing) { el.classList.add('pending'); t.textContent = '구글 시트에 저장 중…'; }
+  else if (n) { el.classList.add('err'); t.textContent = `전송 대기 ${n}건 · 자동 재시도 중`; }
+  else if (S.error) { el.classList.add('err'); t.textContent = '연결 확인 필요'; }
+  else { t.textContent = S.lastSync ? `구글 시트 저장됨 · ${pad(S.lastSync.getHours())}:${pad(S.lastSync.getMinutes())} 동기화` : '구글 시트 연결됨'; }
+
+  const b = $('#setupBanner');
+  b.hidden = !!(url && pin);
+  if (!url) $('#setupText').innerHTML = '<b>아직 구글 시트가 연결되지 않았어요.</b> 지금 쓰는 기록은 이 기기에 안전하게 보관되고, 연결하면 자동으로 시트에 올라가요.';
+  else if (!pin) $('#setupText').innerHTML = '<b>PIN을 한 번만 입력해 주세요.</b> 입력하면 이 기기에서 계속 기억해요.';
+  $('#cPending').textContent = n ? `시트로 아직 안 간 기록 ${n}건이 이 기기에 보관돼 있어요. 연결되면 자동으로 보내요.` : '모든 기록이 구글 시트에 저장돼 있어요.';
+}
+
+function stats(){
+  const now = new Date(); const ym = `${now.getFullYear()}-${pad(now.getMonth()+1)}`;
+  const month = S.entries.filter(x => x.date.startsWith(ym));
+  const days = new Set(month.map(x => x.date));
+  const mins = month.reduce((a,x) => a + (Number(x.minutes)||0), 0);
+  const all = new Set(S.entries.map(x => x.date));
+  let streak = 0; const d = new Date(); if (!all.has(ymd(d))) d.setDate(d.getDate()-1);
+  while (all.has(ymd(d))) { streak++; d.setDate(d.getDate()-1); }
+  $('#sDays').innerHTML = `${days.size}<small>일</small>`;
+  $('#sTime').innerHTML = mins >= 60 ? `${Math.floor(mins/60)}<small>시간</small> ${mins%60 ? (mins%60) + '<small>분</small>' : ''}` : `${mins}<small>분</small>`;
+  $('#sStreak').innerHTML = `${streak}<small>일</small>`;
+  $('#sAll').innerHTML = `${S.entries.length}<small>개</small>`;
+  $('#pieceList').innerHTML = [...new Set(S.entries.map(x => x.piece).filter(Boolean))].slice(0,50).map(p => `<option value="${esc(p)}">`).join('');
+}
+
+const photoSrc = (x, size = 600) => x.photoData || (x.photoId ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(x.photoId)}&sz=w${size}` : '');
+const byDate = () => { const m = new Map(); S.entries.forEach(x => { if (!m.has(x.date)) m.set(x.date, []); m.get(x.date).push(x); }); return m; };
+const warm = mins => { const t = Math.min((Number(mins)||0) / 120, 1); const l = 86 - t*30; return `hsl(28 ${38 + t*20}% ${l}%)`; };
+
+function renderCalendar(){
+  const el = $('#v-calendar'); const map = byDate(); const today = todayStr();
+  const now = new Date(); let start = new Date(now.getFullYear(), now.getMonth() - 2, 1);
+  const first = S.entries.length ? S.entries[S.entries.length-1].date : null;
+  if (first) { const [y,m] = first.split('-').map(Number); const f = new Date(y, m-1, 1); if (f < start) start = f; }
+  let html = '<div class="months">';
+  for (let d = new Date(start); d <= now; d.setMonth(d.getMonth()+1)) {
+    const y = d.getFullYear(), m = d.getMonth(); const off = new Date(y, m, 1).getDay(); const last = new Date(y, m+1, 0).getDate();
+    html += `<div class="month"><h3>${y}년 ${m+1}월</h3><div class="wk">${WD.map(w=>`<span>${w}</span>`).join('')}</div><div class="days">`;
+    html += '<span></span>'.repeat(off);
+    for (let day = 1; day <= last; day++) {
+      const key = `${y}-${pad(m+1)}-${pad(day)}`; const list = map.get(key) || [];
+      const future = key > today; const cls = ['day']; let style = '';
+      if (future) cls.push('future'); if (key === today) cls.push('today');
+      if (list.length) {
+        cls.push('has'); const withPhoto = list.find(x => photoSrc(x));
+        const mins = list.reduce((a,x)=>a+(Number(x.minutes)||0),0);
+        if (withPhoto) style = `background-color:${warm(mins)};background-image:url('${esc(photoSrc(withPhoto, 300))}')`;
+        else { cls.push('nophoto'); style = `background:${warm(mins)};color:${mins >= 60 ? '#fff' : 'var(--ink)'}`; }
+      }
+      html += `<button class="${cls.join(' ')}" data-date="${key}" style="${style}" ${future ? 'disabled' : ''} aria-label="${key}${list.length ? ' 기록 ' + list.length + '개' : ''}"><span class="n">${day}</span>${list.length > 1 ? `<span class="cnt">${list.length}</span>` : ''}</button>`;
+    }
+    html += '</div></div>';
+  }
+  el.innerHTML = html + '</div>';
+}
+
+function renderFeed(){
+  const el = $('#v-feed');
+  if (!S.entries.length) { el.innerHTML = `<div class="empty"><b>아직 기록이 없어요</b><br>오른쪽 아래 ＋ 버튼으로 오늘 연습을 남겨 보세요.</div>`; return; }
+  let html = '<div class="grid">'; let prev = '';
+  for (const x of S.entries) {
+    const src = photoSrc(x, 500); const [, m, d] = x.date.split('-').map(Number);
+    html += `<button class="tile ${src ? 'photo' : 'text'}" data-id="${esc(x.id)}" ${src ? '' : `style="background:${x.rating >= 4 ? 'var(--point-soft)' : 'var(--surface)'}"`}>`;
+    if (x.date !== prev) html += `<div class="dbadge"><b>${d}</b><span>${m}월</span></div>`;
+    const txt = `<div class="txt"${src ? ' hidden' : ''}><div class="p">${esc(x.piece)}</div><div class="m">${esc(x.memo)}</div></div>`;
+    html += (src ? `<img src="${esc(src)}" alt="" loading="lazy">` : '') + txt;
+    if (x.minutes) html += `<div class="min">${fmtMin(x.minutes)}</div>`;
+    if (x.pending) html += `<div class="pend">전송 대기</div>`;
+    html += `</button>`; prev = x.date;
+  }
+  el.innerHTML = html + '</div>';
+  // 사진을 못 불러오면 글 카드로 바꿔 보여주기
+  el.querySelectorAll('.tile img').forEach(img => img.addEventListener('error', () => {
+    const t = img.closest('.tile'); img.remove(); t.classList.replace('photo', 'text'); t.style.background = 'var(--surface)'; t.querySelector('.txt').hidden = false;
+  }));
+}
+
+function renderPieces(){
+  const el = $('#v-pieces');
+  if (!S.entries.length) { el.innerHTML = `<div class="empty"><b>아직 기록이 없어요</b></div>`; return; }
+  const g = new Map(); S.entries.forEach(x => { const k = x.piece || '(곡 이름 없음)'; if (!g.has(k)) g.set(k, []); g.get(k).push(x); });
+  const arr = [...g.entries()].sort((a,b) => b[1][0].date.localeCompare(a[1][0].date));
+  el.innerHTML = '<div class="pieces">' + arr.map(([name, list]) => {
+    const tot = list.reduce((a,x)=>a+(Number(x.minutes)||0),0);
+    return `<details class="piece"><summary><div class="pi">🎼</div><div><div class="pn">${esc(name)}</div><div class="ps">${list.length}번 연습 · 마지막 ${list[0].date.slice(5).replace('-','.')}</div></div><div class="tot">${fmtMin(tot) || '-'}<small>누적</small></div></summary>
+      <ul>${list.map(x => `<li><button data-id="${esc(x.id)}"><span class="d">${x.date.replaceAll('-','.')}</span><span class="mm">${esc(fmtMin(x.minutes))}${x.memo ? ' · ' + esc(x.memo.split('\n')[0]) : ''}</span></button></li>`).join('')}</ul></details>`;
+  }).join('') + '</div>';
+}
+
+let firstCal = true;
+function render(){
+  stats(); renderSync();
+  $$('.vtab').forEach(t => t.setAttribute('aria-selected', t.dataset.view === S.view));
+  ['feed','pieces','calendar'].forEach(v => $('#v-' + v).hidden = v !== S.view);
+  if (S.view === 'feed') renderFeed();
+  if (S.view === 'pieces') renderPieces();
+  if (S.view === 'calendar') { renderCalendar(); if (firstCal) { firstCal = false; requestAnimationFrame(() => { const t = document.querySelector('.day.today'); t && t.scrollIntoView({ block:'center' }); }); } }
+  $('#calIconDay').textContent = new Date().getDate();
+}
+
+/* ---------- 모달 ---------- */
+function openModal(id){ $(id).hidden = false; const sh = $(id).querySelector('.sheet'); if (sh) sh.scrollTop = 0; document.body.style.overflow = 'hidden'; }
+function closeModal(id){ $(id).hidden = true; if (!$$('.modal').some(m => !m.hidden)) document.body.style.overflow = ''; }
+$$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) closeModal('#' + m.id); }));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { const open = $$('.modal').filter(m => !m.hidden).pop(); if (open) closeModal('#' + open.id); }
+  if (!$('#mView').hidden && e.key === 'ArrowLeft') $('#vPrev').click();
+  if (!$('#mView').hidden && e.key === 'ArrowRight') $('#vNext').click();
+});
+
+/* 보기 */
+let viewing = null;
+function openView(id){
+  const x = S.entries.find(e => e.id === id); if (!x) return; viewing = x;
+  $('#vDate').textContent = fmtDateLong(x.date);
+  $('#vPiece').textContent = x.piece || '(곡 이름 없음)';
+  $('#vMeta').innerHTML = (x.minutes ? `<span class="tag point">⏱ ${fmtMin(x.minutes)}</span>` : '') + (x.rating ? `<span class="tag">${'🎵'.repeat(x.rating)} 만족도 ${x.rating}/5</span>` : '');
+  const src = photoSrc(x, 1600); $('#vPhoto').hidden = !src; $('#vImg').onerror = () => { $('#vPhoto').hidden = true; }; if (src) $('#vImg').src = src;
+  $('#vMemo').textContent = x.memo || '메모 없음'; $('#vMemo').style.color = x.memo ? '' : 'var(--sub)';
+  $('#vStatus').innerHTML = x.pending ? '<span style="color:#c27a12">● 이 기기에 보관 중 · 구글 시트로 전송 대기</span>' : '<span style="color:var(--ok)">● 구글 시트에 저장됨</span>';
+  const i = S.entries.indexOf(x);
+  $('#vPrev').disabled = i >= S.entries.length - 1; $('#vNext').disabled = i <= 0;
+  closeModal('#mDay'); openModal('#mView');
+}
+$('#vPrev').onclick = () => { const i = S.entries.findIndex(e => e.id === viewing?.id); if (S.entries[i+1]) openView(S.entries[i+1].id); };
+$('#vNext').onclick = () => { const i = S.entries.findIndex(e => e.id === viewing?.id); if (i > 0) openView(S.entries[i-1].id); };
+$('#vEdit').onclick = () => { closeModal('#mView'); openWrite(viewing); };
+$('#vDel').onclick = async () => {
+  if (!viewing) return;
+  if (!confirm('이 기록을 목록에서 지울까요?\n(구글 시트에는 예전 기록이 그대로 남아 있어서 나중에 되살릴 수 있어요)')) return;
+  try { await saveEntry({ ...viewing, deleted:true, keepPhoto:true }, viewing); closeModal('#mView'); toast('목록에서 지웠어요'); }
+  catch (e) { toast('지우지 못했어요: ' + e.message, true); }
+};
+
+/* 하루 */
+let dayDate = null;
+function openDay(date){
+  const list = S.entries.filter(x => x.date === date);
+  if (!list.length) { openWrite(null, date); return; }
+  if (list.length === 1) { openView(list[0].id); return; }
+  dayDate = date; $('#dTitle').textContent = fmtDateLong(date);
+  $('#dList').innerHTML = list.map(x => `<button data-id="${esc(x.id)}"><div class="th" style="${photoSrc(x) ? `background-image:url('${esc(photoSrc(x,200))}')` : `background:${warm(x.minutes)}`}"></div><div><b>${esc(x.piece)}</b><span>${fmtMin(x.minutes)}${x.memo ? ' · ' + esc(x.memo.slice(0,40)) : ''}</span></div></button>`).join('');
+  openModal('#mDay');
+}
+$('#dList').onclick = e => { const b = e.target.closest('[data-id]'); if (b) openView(b.dataset.id); };
+$('#dAdd').onclick = () => { closeModal('#mDay'); openWrite(null, dayDate); };
+
+/* ---------- 쓰기 ---------- */
+let editing = null, wRating = 0, wPhoto = null, wKeepPhoto = false;
+const DRAFT = 'ph:draft';
+function setRating(r){ wRating = r; $$('#wRate button').forEach(b => b.classList.toggle('on', Number(b.dataset.r) <= r)); }
+function setPhotoPreview(src){ $('#wPh').style.backgroundImage = src ? `url('${src}')` : ''; $('#wPh').textContent = src ? '' : '📷'; $('#wPhDel').hidden = !src; }
+function openWrite(base, date){
+  editing = base || null; wPhoto = null; wKeepPhoto = !!(base && (base.photoId || base.photoData));
+  $('#wTitle').textContent = base ? '기록 수정하기' : '연습 기록하기';
+  $('#wFile').value = '';
+  let d = base ? { date: base.date, piece: base.piece, minutes: base.minutes, rating: base.rating, memo: base.memo } : null;
+  if (!base) { try { d = JSON.parse(ls.get(DRAFT) || 'null'); } catch {} }
+  $('#wDate').value = (base ? base.date : (date || d?.date || todayStr()));
+  $('#wDate').max = todayStr();
+  $('#wPiece').value = d?.piece || ''; $('#wMin').value = d?.minutes || ''; $('#wMemo').value = d?.memo || ''; setRating(Number(d?.rating) || 0);
+  setPhotoPreview(base ? photoSrc(base, 300) : '');
+  openModal('#mWrite');
+  // 휴대폰에서는 키보드가 화면을 가리지 않도록 자동 포커스하지 않음
+  if (!matchMedia('(pointer:coarse)').matches) setTimeout(() => (base ? $('#wMemo') : $('#wPiece')).focus(), 50);
+}
+function draft(){ if (editing) return; ls.set(DRAFT, JSON.stringify({ date: $('#wDate').value, piece: $('#wPiece').value, minutes: $('#wMin').value, rating: wRating, memo: $('#wMemo').value })); }
+$('#wForm').addEventListener('input', draft);
+$('#minQuick').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { $('#wMin').value = b.dataset.m; draft(); } };
+$('#wRate').onclick = e => { const b = e.target.closest('[data-r]'); if (b) { setRating(Number(b.dataset.r) === wRating ? 0 : Number(b.dataset.r)); draft(); } };
+$('#wPhDel').onclick = () => { wPhoto = null; wKeepPhoto = false; $('#wFile').value = ''; setPhotoPreview(''); };
+$('#wFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { wPhoto = await compress(f); wKeepPhoto = false; setPhotoPreview(wPhoto); }
+  catch { toast('사진을 읽지 못했어요. 다른 사진으로 해 주세요', true); }
+};
+function compress(file){
+  return new Promise((res, rej) => {
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => { const max = 1600; let { width:w, height:h } = img; if (Math.max(w,h) > max) { const k = max / Math.max(w,h); w = Math.round(w*k); h = Math.round(h*k); }
+      const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .82)); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(); }; img.src = url;
+  });
+}
+$('#wForm').onsubmit = async e => {
+  e.preventDefault();
+  const fields = { date: $('#wDate').value, piece: $('#wPiece').value.trim(), minutes: $('#wMin').value, rating: wRating, memo: $('#wMemo').value, photoData: wPhoto, keepPhoto: wKeepPhoto };
+  if (!fields.date || !fields.piece) { toast('날짜와 곡 이름은 꼭 적어 주세요', true); return; }
+  const btn = $('#wSave'); btn.disabled = true;
+  try {
+    await saveEntry(fields, editing);
+    if (!editing) ls.del(DRAFT);
+    closeModal('#mWrite');
+    const { url, pin } = cfg();
+    toast(url && pin ? '저장했어요 · 구글 시트로 보내는 중' : '이 기기에 저장했어요 · 시트 연결하면 자동으로 올라가요');
+  } catch (err) {
+    toast('저장하지 못했어요. 창을 닫지 말고 다시 눌러 주세요 (' + err.message + ')', true);
+  } finally { btn.disabled = false; }
+};
+
+/* ---------- 설정 ---------- */
+function openSettings(){ const { url, pin } = cfg(); $('#cUrl').value = url; $('#cPin').value = pin; $('#cResult').textContent = ''; const a = $('#cSheet'); a.hidden = !S.sheetUrl; a.href = S.sheetUrl || '#'; renderSync(); openModal('#mSet'); }
+$('#openSettings').onclick = openSettings; $('#setupBtn').onclick = openSettings; $('#sync').onclick = openSettings;
+$('#cTest').onclick = async () => {
+  const url = $('#cUrl').value.trim(), pin = $('#cPin').value.trim();
+  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) { $('#cResult').textContent = '❗ https://script.google.com/macros/s/…/exec 형태의 주소를 넣어 주세요'; return; }
+  const old = cfg(); ls.set('ph:url', url); ls.set('ph:pin', pin);
+  $('#cResult').textContent = '확인 중…';
+  try {
+    const j = await api('ping'); S.sheetUrl = j.sheetUrl || ''; ls.set('ph:sheetUrl', S.sheetUrl);
+    $('#cResult').innerHTML = `✅ 연결됐어요! 시트에 지금까지 ${j.rows}줄이 저장돼 있어요.`;
+    $('#cSheet').hidden = !S.sheetUrl; $('#cSheet').href = S.sheetUrl;
+    flush();
+  } catch (e) {
+    ls.set('ph:url', old.url); ls.set('ph:pin', old.pin);
+    $('#cResult').textContent = '❗ ' + (e.code === 'AUTH' ? 'PIN이 맞지 않아요' : e.name === 'AbortError' ? '응답이 없어요 (주소 확인)' : e.message);
+  }
+};
+$('#cRetry').onclick = () => { flush(); toast('다시 보내는 중…'); };
+$('#cExport').onclick = () => {
+  const head = ['날짜','곡','연습시간(분)','만족도','메모','사진','상태'];
+  const q = v => `"${String(v ?? '').replace(/"/g,'""')}"`;
+  const rows = S.entries.slice().reverse().map(x => [x.date, x.piece, x.minutes, x.rating, x.memo, x.photoId ? `https://drive.google.com/file/d/${x.photoId}` : '', x.pending ? '전송 대기' : '시트 저장됨'].map(q).join(','));
+  const blob = new Blob(['﻿' + [head.map(q).join(','), ...rows].join('\n')], { type:'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `연습일지_${todayStr()}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+/* ---------- 탭·버튼 ---------- */
+$('.vtabs').onclick = e => { const t = e.target.closest('.vtab'); if (!t) return; S.view = t.dataset.view; ls.set('ph:view', S.view); render(); };
+$('#fab').onclick = () => openWrite(null);
+$('#v-calendar').onclick = e => { const b = e.target.closest('.day[data-date]'); if (b && !b.disabled) openDay(b.dataset.date); };
+$('#v-feed').onclick = e => { const b = e.target.closest('[data-id]'); if (b) openView(b.dataset.id); };
+$('#v-pieces').onclick = e => { const b = e.target.closest('button[data-id]'); if (b) openView(b.dataset.id); };
+
+/* ---------- 자동 재전송 ---------- */
+window.addEventListener('online', flush);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') flush(); });
+setInterval(() => { if (S.outbox.length) flush(); }, 30000);
+setInterval(() => { if (!S.outbox.length && cfg().url && cfg().pin) flush(); }, 5 * 60000);
+window.addEventListener('beforeunload', e => { if (S.outbox.length && cfg().url) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- 시작 ---------- */
+(async function init(){
+  if (location.hash === '#write') { history.replaceState(null, '', location.pathname); setTimeout(() => openWrite(null), 0); }
+  try {
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+    S.outbox = await DB.allOutbox();
+    S.server = (await DB.getKV('server')) || [];
+    const ls2 = await DB.getKV('lastSync'); if (ls2) S.lastSync = new Date(ls2);
+  } catch (e) {
+    toast('이 브라우저에서 기기 저장소를 쓸 수 없어요 (사파리 개인정보 보호 모드라면 꺼 주세요)', true);
+  }
+  merge(); render(); flush();
+})();
+</script>
+</body>
+</html>
